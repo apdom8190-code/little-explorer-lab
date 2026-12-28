@@ -233,47 +233,47 @@ const SECTIONS = [
     id: 'patterns', title: 'الأنماط والمنطق', em: '🧩', sub: 'يلاحظ، يكمّل، ويرتّب الخطوات',
     stages: {
       learn: [
-        { id:'pat-l1', skill:'نمط لونين', type:'pattern',
+        { id:'pat-l1', lv:1, skill:'نمط لونين', type:'pattern',
           say:'بصّ معايا. أحمر، أزرق، أحمر، أزرق، أحمر. إيه اللون اللي جاي بعد كده؟',
           seq:['🔴','🔵','🔴','🔵','🔴',null], ans:'🔵', opts:['🔵','🟡','🔴'],
           tip:'شوف اللونين بيتكرروا بالتناوب.' },
-        { id:'pat-l2', skill:'نمط شكلين', type:'pattern',
+        { id:'pat-l2', lv:1, skill:'نمط شكلين', type:'pattern',
           say:'نجمة، مثلّث، نجمة، مثلّث. كمّل معايا.',
           seq:['⭐','🔺','⭐','🔺',null], ans:'⭐', opts:['⭐','🔺','🟩'],
           tip:'النجمة بتيجي الأول كل مرة.' },
-        { id:'pat-l3', skill:'ترتيب خطوات', type:'order',
+        { id:'pat-l3', lv:1, skill:'ترتيب خطوات', type:'order',
           say:'الصبح بنعمل حاجات بترتيب. دوس على أول حاجة بنعملها.',
           steps:['أصحى من النوم','أغسل وشّي','ألبس هدومي','أفطر'],
           tip:'إيه أول حاجة بعد ما تصحى؟' }
       ],
       practise: [
-        { id:'pat-p1', skill:'نمط (٢+١)', type:'pattern',
+        { id:'pat-p1', lv:2, skill:'نمط (٢+١)', type:'pattern',
           say:'أحمر، أحمر، أزرق. أحمر، أحمر… إيه اللي جاي؟',
           seq:['🔴','🔴','🔵','🔴','🔴',null], ans:'🔵', opts:['🔵','🔴','🟢'],
           tip:'اتنين أحمر ورا بعض، وبعدهم أزرق.' },
-        { id:'pat-p2', skill:'الغريب', type:'choose',
+        { id:'pat-p2', lv:2, skill:'الغريب', type:'choose',
           say:'تلاتة من دول حيوانات، وواحد لأ. مين اللي مش حيوان؟',
           opts:['🐶','🐱','🐟','🚗'], ans:3,
           tip:'العربية حاجة بنسافر بيها، مش حيوان.' },
-        { id:'pat-p3', skill:'ترتيب خطوات', type:'order',
+        { id:'pat-p3', lv:2, skill:'ترتيب خطوات', type:'order',
           say:'عايزين نغسل إيدينا. إيه أول خطوة؟',
           steps:['أفتح الحنفية','أحط الصابون','أفرك إيديا','أشطف بالميّة'],
           tip:'قبل الصابون، بنفتح الحنفية.' },
-        { id:'pat-p4', skill:'نمط أرقام', type:'pattern',
+        { id:'pat-p4', lv:2, skill:'نمط أرقام', type:'pattern',
           say:'واحد، اتنين، واحد، اتنين، واحد… إيه الرقم اللي جاي؟',
           seq:['1','2','1','2','1',null], ans:'2', opts:['2','1','3'],
           tip:'الأرقام بتتكرر: واحد بعده اتنين.' }
       ],
       test: [
-        { id:'pat-t1', skill:'نمط تلات ألوان', type:'pattern',
+        { id:'pat-t1', lv:3, skill:'نمط تلات ألوان', type:'pattern',
           say:'أحمر، أزرق، أصفر، أحمر، أزرق… إيه اللي جاي؟',
           seq:['🔴','🔵','🟡','🔴','🔵',null], ans:'🟡', opts:['🟡','🔴','🔵'],
           tip:'تلات ألوان بترجع بنفس الترتيب.' },
-        { id:'pat-t2', skill:'الغريب', type:'choose',
+        { id:'pat-t2', lv:2, skill:'الغريب', type:'choose',
           say:'تلاتة أشكال واحدة، وواحد مختلف. مين المختلف؟',
           opts:['🔺','🔺','⭕','🔺'], ans:2,
           tip:'بص على الشكل اللي مش مثلّث.' },
-        { id:'pat-t3', skill:'ترتيب ٥ خطوات', type:'order',
+        { id:'pat-t3', lv:3, skill:'ترتيب ٥ خطوات', type:'order',
           say:'من أول ما نصحى لحد ما نروح المدرسة. رتّب بالترتيب.',
           steps:['أصحى','أغسل وشّي','ألبس','أفطر','أروح المدرسة'],
           tip:'بعد الهدوم بنفطر، وبعد الفطار بنروح.' }
@@ -285,51 +285,51 @@ const SECTIONS = [
     id: 'math', title: 'الرياضيات البصرية', em: '🔢', sub: 'كمّية، تفكيك، وجمع بالعين',
     stages: {
       learn: [
-        { id:'mat-l1', skill:'عدّ حتى ٥', type:'choose',
+        { id:'mat-l1', lv:1, skill:'عدّ حتى ٥', type:'choose',
           say:'كام تفاحة هنا؟ عدّ معايا بالصوت.',
           show:'🍎🍎🍎', opts:['2','3','4'], ans:1,
           tip:'دوس على كل تفاحة بإيدك وأنت بتعد.' },
-        { id:'mat-l2', skill:'كمّية بصرية', type:'choose',
+        { id:'mat-l2', lv:1, skill:'كمّية بصرية', type:'choose',
           say:'دوس على الكارت اللي فيه خمس نقط.',
           opts:['●●●','●●●●●','●●●●●●'], ans:1,
           tip:'عدّ النقط: واحد، اتنين، تلاتة…' },
-        { id:'mat-l3', skill:'أكتر وأقل', type:'choose',
+        { id:'mat-l3', lv:1, skill:'أكتر وأقل', type:'choose',
           say:'أنهي مجموعة فيها تفاح أكتر؟',
           opts:['🍎🍎','🍎🍎🍎🍎','🍎'], ans:1,
           tip:'اللي فيه حبات أكتر هو الأكبر.' }
       ],
       practise: [
-        { id:'mat-p1', skill:'عدّ حتى ١٠', type:'choose',
+        { id:'mat-p1', lv:2, skill:'عدّ حتى ١٠', type:'choose',
           say:'كام سمكة هنا؟ عدّ بالصوت.',
           show:'🐟🐟🐟🐟🐟🐟🐟', opts:['6','7','8'], ans:1,
           tip:'عدّ واحدة واحدة، ومسّ كل سمكة.' },
-        { id:'mat-p2', skill:'جمع بصري', type:'choose',
+        { id:'mat-p2', lv:2, skill:'جمع بصري', type:'choose',
           say:'تلاتة حلوى، وزوّدنا اتنين. بقوا كام؟',
           show:'🍬🍬🍬 ➕ 🍬🍬', opts:['4','5','6'], ans:1,
           tip:'كمّل العدّ: تلاتة… أربعة، خمسة.' },
-        { id:'mat-p3', skill:'طرح بصري', type:'choose',
+        { id:'mat-p3', lv:2, skill:'طرح بصري', type:'choose',
           say:'خمسة بسكوت، أكلنا اتنين. فاضل كام؟',
           show:'🍪🍪🍪🍪🍪 ✂️ 🍪🍪', opts:['2','3','4'], ans:1,
           tip:'شيل اتنين من الخمسة، وعدّ اللي فاضل.' },
-        { id:'mat-p4', skill:'تفكيك الأعداد', type:'choose',
+        { id:'mat-p4', lv:2, skill:'تفكيك الأعداد', type:'choose',
           say:'عايزين نعمل سبعة. أنهي اتنين مع بعض بيعملوا سبعة؟',
           opts:['3 + 4','2 + 3','1 + 2'], ans:0,
           tip:'عدّ على إيدك: تلاتة، وبعدهم أربعة.' }
       ],
       test: [
-        { id:'mat-t1', skill:'عدّ ١١–٢٠', type:'choose',
+        { id:'mat-t1', lv:2, skill:'عدّ ١١–٢٠', type:'choose',
           say:'عدّ النقط دي. فيها كام؟', show:'●●●●●● ●●●●●●',
           opts:['11','12','13'], ans:1, show:'● ● ● ● ● ● ● ● ● ● ● ●',
           tip:'عدّ لعشرة الأول، وبعدها كمّل.' },
-        { id:'mat-t2', skill:'جمع حتى ١٠', type:'choose',
+        { id:'mat-t2', lv:3, skill:'جمع حتى ١٠', type:'choose',
           say:'ستة زايد تلاتة. بيساوي كام؟',
           show:'🍇🍇🍇🍇🍇🍇 ➕ 🍇🍇🍇', opts:['8','9','10'], ans:1,
           tip:'ستة… سبعة، تمانية، تسعة.' },
-        { id:'mat-t3', skill:'ترتيب الأرقام', type:'order',
+        { id:'mat-t3', lv:3, skill:'ترتيب الأرقام', type:'order',
           say:'رتّب الأرقام من الصغير للكبير.',
           steps:['1','2','3','4','5'],
           tip:'ابدأ بواحد.' },
-        { id:'mat-t4', skill:'مقارنة', type:'choose',
+        { id:'mat-t4', lv:3, skill:'مقارنة', type:'choose',
           say:'أنهي مجموعة فيها عنب أكتر؟',
           opts:['🍇🍇🍇🍇🍇🍇🍇🍇🍇','🍇🍇🍇🍇🍇🍇🍇🍇🍇🍇🍇🍇'], ans:1,
           tip:'عدّ المجموعتين، والأكبر هو اللي فيه حبات أكتر.' }
@@ -341,48 +341,48 @@ const SECTIONS = [
     id: 'science', title: 'مختبر العلوم', em: '🔬', sub: 'يتوقّع، يجرّب، ويقول النتيجة',
     stages: {
       learn: [
-        { id:'sci-l1', skill:'يطفو ويغرق', type:'sort',
+        { id:'sci-l1', lv:1, skill:'يطفو ويغرق', type:'sort',
           say:'في المية، فيه حاجات بتطفو وحاجات بتغرق. حطّ كل حاجة في مكانها.',
           bins:[{label:'يطفو',em:'🫧'},{label:'يغرق',em:'⬇️'}],
           items:[{t:'🪵',bin:0},{t:'🪨',bin:1},{t:'🍃',bin:0},{t:'🔩',bin:1}],
           tip:'الخشب والورق خفيفين، الحجر والمسمار تقيلين.' },
-        { id:'sci-l2', skill:'كائن حي وجماد', type:'sort',
+        { id:'sci-l2', lv:1, skill:'كائن حي وجماد', type:'sort',
           say:'فيه حاجات حيّة بتكبر وتتنفّس، وحاجات جماد. حطّهم صح.',
           bins:[{label:'كائن حي',em:'🌱'},{label:'جماد',em:'🪑'}],
           items:[{t:'🐦',bin:0},{t:'🚗',bin:1},{t:'🌳',bin:0},{t:'🪑',bin:1}],
           tip:'الطير والشجرة بياكلوا ويكبروا. الكرسي والعربية لأ.' },
-        { id:'sci-l3', skill:'الحواس', type:'choose',
+        { id:'sci-l3', lv:1, skill:'الحواس', type:'choose',
           say:'بأي حاسة نعرف طعم العسل؟',
           opts:['بالعين 👁️','باللسان 👅','بالأنف 👃'], ans:1,
           tip:'الطعم بنعرفه باللسان.' }
       ],
       practise: [
-        { id:'sci-p1', skill:'يذوب ولا لأ', type:'sort',
+        { id:'sci-p1', lv:2, skill:'يذوب ولا لأ', type:'sort',
           say:'حاجات بتدوب في المية وحاجات لأ. حطّهم.',
           bins:[{label:'بيدوب',em:'💧'},{label:'مش بيدوب',em:'🚫'}],
           items:[{t:'🧊',bin:0},{t:'🍬',bin:0},{t:'🪨',bin:1},{t:'🥚',bin:1}],
           tip:'التلج والسكر بيدوبوا. الحجر والبيضة لأ.' },
-        { id:'sci-p2', skill:'ساخن وبارد', type:'sort',
+        { id:'sci-p2', lv:2, skill:'ساخن وبارد', type:'sort',
           say:'إيه ساخن وإيه بارد؟',
           bins:[{label:'ساخن',em:'🔥'},{label:'بارد',em:'❄️'}],
           items:[{t:'☕',bin:0},{t:'🍦',bin:1},{t:'🔥',bin:0},{t:'🧊',bin:1}],
           tip:'الشاي سخن، والمثلجات باردة.' },
-        { id:'sci-p3', skill:'حاجات النبتة', type:'choose',
+        { id:'sci-p3', lv:2, skill:'حاجات النبتة', type:'choose',
           say:'النبتة محتاجة إيه عشان تكبر؟',
           opts:['ميّة وشمس','حلويات','تلفزيون'], ans:0,
           tip:'من غير مية وشمس النبتة بتضعف.' }
       ],
       test: [
-        { id:'sci-t1', skill:'توقّع ونتيجة', type:'choose',
+        { id:'sci-t1', lv:3, skill:'توقّع ونتيجة', type:'choose',
           say:'لو حطّينا ورقة في المية، إيه اللي هيحصل؟',
           opts:['هتطفو','هتغرق'], ans:0,
           tip:'جرّبها في البيت مع بابا: ورقة وطبق مية.' },
-        { id:'sci-t2', skill:'يمتص المية', type:'sort',
+        { id:'sci-t2', lv:3, skill:'يمتص المية', type:'sort',
           say:'إيه اللي بيشرب مية وإيه اللي لأ؟',
           bins:[{label:'بيشرب مية',em:'🧽'},{label:'مش بيشرب',em:'🔑'}],
           items:[{t:'🧽',bin:0},{t:'🧻',bin:0},{t:'🔑',bin:1},{t:'🥄',bin:1}],
           tip:'السفنجة والمناديل بتشرب مية، المفتاح والملعقة لأ.' },
-        { id:'sci-t3', skill:'دورة النمو', type:'order',
+        { id:'sci-t3', lv:2, skill:'دورة النمو', type:'order',
           say:'رتّب النبتة وهي بتكبر.',
           steps:['بذرة','برعم صغير','نبتة','وردة'],
           tip:'كل حاجة بتبدأ من بذرة.' }
@@ -394,51 +394,51 @@ const SECTIONS = [
     id: 'english', title: 'إنجليزي ومقابلة', em: '🔤', sub: 'English & interview',
     stages: {
       learn: [
-        { id:'eng-l1', skill:'letter sound A', type:'choose', lang:'en',
+        { id:'eng-l1', lv:1, skill:'letter sound A', type:'choose', lang:'en',
           say:'Find the letter A. A says ah.',
           txt:'Which one is A?', opts:['A','S','T'], ans:0, optsKind:'txt',
           tip:'A — ah, like in apple.' },
-        { id:'eng-l2', skill:'letter sound S', type:'choose', lang:'en',
+        { id:'eng-l2', lv:1, skill:'letter sound S', type:'choose', lang:'en',
           say:'Find the letter S. S says sss.',
           txt:'Which one is S?', opts:['M','S','B'], ans:1, optsKind:'txt',
           tip:'S — sss, like in sun.' },
-        { id:'eng-l3', skill:'colours', type:'choose', lang:'en',
+        { id:'eng-l3', lv:1, skill:'colours', type:'choose', lang:'en',
           say:'Touch the blue colour. Blue.',
           txt:'Where is blue?', opts:['🟦','🟥','🟩'], ans:0,
           tip:'Blue is the sky colour.' }
       ],
       practise: [
-        { id:'eng-p1', skill:'CVC: cat', type:'build', lang:'en',
+        { id:'eng-p1', lv:2, stretch:true, skill:'CVC: cat', type:'build', lang:'en',
           say:'Let us build the word cat. C — a — t. Cat.',
           txt:'Build: cat', word:'cat', tiles:['c','a','t','s'],
           tip:'c, then a, then t.' },
-        { id:'eng-p2', skill:'CVC: sun', type:'build', lang:'en',
+        { id:'eng-p2', lv:2, stretch:true, skill:'CVC: sun', type:'build', lang:'en',
           say:'Let us build the word sun. S — u — n. Sun.',
           txt:'Build: sun', word:'sun', tiles:['s','u','n','a'],
           tip:'s, then u, then n.' },
-        { id:'eng-p3', skill:'opposites', type:'choose', lang:'en',
+        { id:'eng-p3', lv:2, skill:'opposites', type:'choose', lang:'en',
           say:'Which one is small?',
           txt:'Which one is small?', opts:['🐘','🐜'], ans:1,
           tip:'The ant is small.' },
-        { id:'eng-p4', skill:'prepositions', type:'choose', lang:'en',
+        { id:'eng-p4', lv:2, skill:'prepositions', type:'choose', lang:'en',
           say:'The cat is on the table. Where is the cat?',
           txt:'Where is the cat?', opts:['on the table','under the table'], ans:0, optsKind:'txt',
           tip:'On means on top.' }
       ],
       test: [
-        { id:'eng-t1', skill:'CVC: dog', type:'build', lang:'en',
+        { id:'eng-t1', lv:3, stretch:true, skill:'CVC: dog', type:'build', lang:'en',
           say:'Build the word dog. D — o — g. Dog.',
           txt:'Build: dog', word:'dog', tiles:['d','o','g','b'],
           tip:'d, then o, then g.' },
-        { id:'eng-t2', skill:'following instructions', type:'choose', lang:'en',
+        { id:'eng-t2', lv:2, skill:'following instructions', type:'choose', lang:'en',
           say:'Put the red ball under the chair.',
           txt:'Which picture shows it?', opts:['🔴 ⬆️ 🪑','🔴 ⬇️ 🪑','🟦 ⬇️ 🪑'], ans:1,
           tip:'Red ball, under the chair.' },
-        { id:'eng-t3', skill:'interview: name', type:'speak', lang:'en',
+        { id:'eng-t3', lv:3, skill:'interview: name', type:'speak', lang:'en',
           say:'What is your name?',
           txt:'What is your name?', hintAr:'جاوب بصوت عالي: My name is …',
           tip:'اسمع السؤال، وبصّ في عين اللي بيسأل، وبعدين جاوب.' },
-        { id:'eng-t4', skill:'interview: age', type:'speak', lang:'en',
+        { id:'eng-t4', lv:3, skill:'interview: age', type:'speak', lang:'en',
           say:'How old are you?',
           txt:'How old are you?', hintAr:'جاوب: I am four years old.',
           tip:'الرقم اللي بتقوله بالعربي، قوله بالإنجليزي.' }
@@ -450,47 +450,47 @@ const SECTIONS = [
     id: 'arabic', title: 'العربية والقيم', em: '📖', sub: 'حروف، كلمات، وسلوك',
     stages: {
       learn: [
-        { id:'ara-l1', skill:'حرف ب', type:'choose',
+        { id:'ara-l1', lv:1, skill:'حرف ب', type:'choose',
           say:'ده حرف إيه؟',
           txt:'ب', opts:['ب','ت','ن'], ans:0, optsKind:'ar',
           tip:'حرف البا زي أول حرف في «بابا».' },
-        { id:'ara-l2', skill:'بناء كلمة: بابا', type:'build',
+        { id:'ara-l2', lv:1, skill:'بناء كلمة: بابا', type:'build',
           say:'يلا نكتب بابا. با… با.',
           txt:'اكتب: بابا', word:'بابا', tiles:['ب','ا','ب','ا'],
           tip:'ابدأ من اليمين: ب، بعدها ا.' },
-        { id:'ara-l3', skill:'العكس', type:'choose',
+        { id:'ara-l3', lv:1, skill:'العكس', type:'choose',
           say:'إيه عكس كبير؟',
           opts:['صغير','طويل','سريع'], ans:0,
           tip:'الفيل كبير، والنملة صغيرة.' }
       ],
       practise: [
-        { id:'ara-p1', skill:'بناء كلمة: مية', type:'build',
+        { id:'ara-p1', lv:2, skill:'بناء كلمة: مية', type:'build',
           say:'يلا نكتب مية.',
           txt:'اكتب: مية', word:'مية', tiles:['م','ي','ة'],
           tip:'م، بعدها ي، وبعدها ة.' },
-        { id:'ara-p2', skill:'بناء كلمة: قلم', type:'build',
+        { id:'ara-p2', lv:2, skill:'بناء كلمة: قلم', type:'build',
           say:'يلا نكتب قلم.',
           txt:'اكتب: قلم', word:'قلم', tiles:['ق','ل','م'],
           tip:'ق، بعدها ل، وبعدها م.' },
-        { id:'ara-p3', skill:'موقف: صاحبك وقع', type:'choose',
+        { id:'ara-p3', lv:2, skill:'موقف: صاحبك وقع', type:'choose',
           say:'صاحبك وقع في الملعب. تعمل إيه؟',
           opts:['أساعده وأقوله متخفش','أضحك عليه','أمشي وأسيبه'], ans:0,
           tip:'اللي بيساعد صاحبه بيكسب صاحب حقيقي.' }
       ],
       test: [
-        { id:'ara-t1', skill:'بناء كلمة: شمس', type:'build',
+        { id:'ara-t1', lv:3, skill:'بناء كلمة: شمس', type:'build',
           say:'يلا نكتب شمس.',
           txt:'اكتب: شمس', word:'شمس', tiles:['ش','م','س'],
           tip:'ش، بعدها م، وبعدها س.' },
-        { id:'ara-t2', skill:'العكس', type:'choose',
+        { id:'ara-t2', lv:3, skill:'العكس', type:'choose',
           say:'إيه عكس فوق؟',
           opts:['تحت','جنب','ورا'], ans:0,
           tip:'الطيّارة فوق، والجزم تحت.' },
-        { id:'ara-t3', skill:'موقف: كسرت كوباية', type:'choose',
+        { id:'ara-t3', lv:3, skill:'موقف: كسرت كوباية', type:'choose',
           say:'كسرت كوباية بالغلط. تعمل إيه؟',
           opts:['أقول الحقيقة وأساعد في التنضيف','أخبّيها','أقول إن حد تاني عملها'], ans:0,
           tip:'قول الحقيقة دايماً أسهل من الكذب.' },
-        { id:'ara-t4', skill:'قراءة كلمة', type:'choose',
+        { id:'ara-t4', lv:2, skill:'قراءة كلمة', type:'choose',
           say:'اقرا الكلمة: شمس. دي إيه؟',
           txt:'شمس', opts:['شمس ☀️','قمر 🌙','نجمة ⭐'], ans:0, optsKind:'ar',
           tip:'ش-م-س: الشمس اللي بتنوّر الصبح.' }
@@ -534,6 +534,15 @@ const EXTRA_CSS = `
 .en{direction:ltr;text-align:left;font-weight:600}
 .opts.two{grid-template-columns:1fr 1fr}
 .opts.three{grid-template-columns:repeat(3,1fr)}
+.lvl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 14px;
+  display:flex;flex-direction:column;gap:2px}
+.lvl span{font-size:13px;color:var(--muted)} .lvl b{font-size:18px;color:var(--emerald)}
+.lvl .tiny{margin-top:4px;line-height:1.5}
+.ready{font-style:normal;font-size:11.5px;background:#E6F7F2;color:#0B6B5C;border-radius:99px;padding:2px 8px;margin-right:6px;vertical-align:middle}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:96px;z-index:50;
+  background:var(--emerald);color:#fff;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;
+  box-shadow:0 8px 24px rgba(15,76,58,.28);opacity:0;transition:opacity .3s ease,transform .3s ease;pointer-events:none}
+.toast.go{opacity:1;transform:translateX(-50%) translateY(0)}
 `;
 
 /* ---------- 2) الصوت ---------- */
@@ -871,6 +880,26 @@ function masteryForSection(sid) {
   return all ? Math.round(ok / all * 100) : 0;
 }
 
+function levelOf(sid) { const L = STORE.d.levels || {}; return L[sid] || 1; }
+function setLevel(sid, v) {
+  STORE.d.levels = STORE.d.levels || {};
+  STORE.d.levels[sid] = Math.max(1, Math.min(3, v));
+  STORE.save();
+}
+// ترتيب أنشطة المرحلة حسب مستواه الحالي: الأسهل أولًا، والأنشطة المتقدمة تظهر فقط لما يبان إنه شايط
+function stageItems(sid, stage) {
+  const sec = SECTIONS.find(s => s.id === sid);
+  const lv = levelOf(sid);
+  let list = sec.stages[stage].filter(a => !a.stretch || lv >= 2);
+  if (!list.length) list = sec.stages[stage].slice();
+  return list.sort((x, y) => (x.lv || 1) - (y.lv || 1));
+}
+function stageMastery(sid, stage) {
+  const list = SECTIONS.find(s => s.id === sid).stages[stage];
+  const ok = list.filter(a => (STORE.d.progress[a.id] || {}).streak >= 1).length;
+  return list.length ? Math.round(ok / list.length * 100) : 0;
+}
+
 function stageDone(sid, stage) {
   const sec = SECTIONS.find(s => s.id === sid);
   const list = sec.stages[stage];
@@ -923,15 +952,23 @@ function renderSection(sid) {
   const sec = SECTIONS.find(s => s.id === sid);
   if (!sec) return go('home');
   setTop(sec.title);
+  const lv = levelOf(sid);
   let html = '<button class="back" data-go="home">‹ رجوع</button>' +
-    '<h1 class="title">' + sec.em + ' ' + esc(sec.title) + '</h1><p class="sub">' + esc(sec.sub) + '</p><div class="stages">';
+    '<h1 class="title">' + sec.em + ' ' + esc(sec.title) + '</h1>' +
+    '<p class="sub">' + esc(sec.sub) + '</p>' +
+    '<div class="lvl"><span>مستواه الحالي</span><b>' + num(lv) + ' من ٣</b>' +
+    '<span class="tiny">بيتقدّم لما يجيب ٣ إجابات صح ورا بعض، وبنرجع خطوة لو تعثّر.</span></div>' +
+    '<div class="stages">';
   ['learn', 'practise', 'test'].forEach((k, i) => {
     const meta = STAGE_META[k];
     const total = sec.stages[k].length;
     const done = stageDone(sid, k);
+    const prev = k === 'learn' ? null : stageMastery(sid, k === 'practise' ? 'learn' : 'practise');
+    const ready = prev !== null && prev >= 60;
     html += '<button class="stage s' + (i + 1) + '" data-stage="' + k + '">' +
       '<span class="num">' + meta.n + '</span>' +
-      '<span><b>' + meta.label + '</b><span>' + meta.sub + ' · ' + num(done) + '/' + num(total) + '</span></span>' +
+      '<span><b>' + meta.label + (ready ? ' <em class="ready">جاهز</em>' : '') + '</b>' +
+      '<span>' + meta.sub + ' · ' + num(done) + '/' + num(total) + '</span></span>' +
       '</button>';
   });
   html += '</div>';
@@ -944,7 +981,7 @@ function renderActivity() {
   const act = state.act;
   if (!act) return go('home');
   setTop(state.review ? 'مراجعة' : (SECTIONS.find(s => s.id === state.sid).title + ' · ' + STAGE_META[state.stage].label));
-  const list = state.review ? [act] : SECTIONS.find(s => s.id === state.sid).stages[state.stage];
+  const list = state.review ? [act] : (state.list || stageItems(state.sid, state.stage));
   const total = state.review ? 1 : list.length;
   let dots = '<div class="dots">';
   for (let i = 0; i < total; i++) dots += '<i class="' + (i === state.idx ? 'cur' : i < state.idx ? 'on' : '') + '"></i>';
@@ -969,6 +1006,12 @@ function renderActivity() {
   $('[data-voice="slow"]').onclick = () => VOICE.say(act, { slow: true });
   setTimeout(() => VOICE.say(act), 250);
 
+  if (!act.simple && (STORE.d.progress[act.id] || {}).bad >= 2) {
+    const easy = simplify(act);
+    easy.id = act.id;
+    state.act = easy;
+    return renderActivity();
+  }
   const area = $('#area');
   const fb = $('#fb');
   const actions = $('#act');
@@ -1006,11 +1049,38 @@ function renderActivity() {
   });
 }
 
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.classList.add('go'), 2100);
+  setTimeout(() => t.remove(), 2600);
+}
+
 const PRAISE = ['برافو يا بطل! ⭐', 'إيه الحلاوة دي! 🌟', 'صح كده بالظبط! 💚', 'ممتاز! عقلك شغّال 👏', 'تمام أوي! 🎉'];
 function pickPraise() { return PRAISE[Math.floor(Math.random() * PRAISE.length)]; }
 function pickPraiseShort() { return ['برافو', 'صح', 'ممتاز', 'حلو أوي'][Math.floor(Math.random() * 4)]; }
 
 function record(act, correct) {
+  const sid = state.sid;
+  if (correct) {
+    state.okStreak = (state.okStreak || 0) + 1;
+    state.failStreak = 0;
+    if (state.okStreak >= 3 && sid && levelOf(sid) < 3) {
+      state.okStreak = 0;
+      setLevel(sid, levelOf(sid) + 1);
+      toast('طلعنا مستوى ' + num(levelOf(sid)) + ' 🎉');
+    }
+  } else {
+    state.failStreak = (state.failStreak || 0) + 1;
+    state.okStreak = 0;
+    if (state.failStreak >= 3 && sid && levelOf(sid) > 1) {
+      state.failStreak = 0;
+      setLevel(sid, levelOf(sid) - 1);
+      toast('خلينا نرجع خطوة ونتقوّى 💪');
+    }
+  }
   const p = STORE.d.progress[act.id] || { ok: 0, bad: 0, streak: 0 };
   if (correct) { p.ok++; p.streak++; } else { p.bad++; p.streak = 0; }
   STORE.d.progress[act.id] = p;
@@ -1031,7 +1101,7 @@ function nextActivity() {
     state.act = simplify(state.reviewQueue[0]);
     return renderActivity();
   }
-  const list = SECTIONS.find(s => s.id === state.sid).stages[state.stage];
+  const list = state.list || stageItems(state.sid, state.stage);
   state.idx++;
   if (state.idx >= list.length) return renderStageEnd();
   state.act = list[state.idx];
@@ -1130,7 +1200,9 @@ function renderDashboard() {
   setTop('لوحة المتابعة');
   const rows = SECTIONS.map(s => {
     const m = masteryForSection(s.id);
-    return '<div class="mrow"><span><b>' + s.em + ' ' + esc(s.title) + '</b></span>' +
+    const lv = levelOf(s.id);
+    return '<div class="mrow"><span><b>' + s.em + ' ' + esc(s.title) + '</b>' +
+      '<span class="tiny">المستوى ' + num(lv) + ' من ٣</span></span>' +
       '<span>' + num(m) + '٪</span></div>' +
       '<div class="bar" style="margin:-6px 0 10px"><i style="width:' + m + '%"></i></div>';
   }).join('');
@@ -1186,8 +1258,8 @@ function route() {
     if (parts[2]) {
       state.stage = parts[2];
       state.idx = 0;
-      const list = SECTIONS.find(s => s.id === state.sid).stages[state.stage];
-      state.act = list[0];
+      state.list = stageItems(state.sid, state.stage);
+      state.act = state.list[0];
       return renderActivity();
     }
     return renderSection(state.sid);
