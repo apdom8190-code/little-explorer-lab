@@ -99,8 +99,8 @@ p.sub{margin:0 0 18px;color:var(--muted);font-size:15px}
 .stagearea{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-height:220px}
 
 /* pattern */
-.seq{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0 18px;direction:ltr}
-.token{width:44px;height:44px;border-radius:13px;background:#F5F9F7;border:1px solid var(--line);
+.seq{display:flex;gap:clamp(3px,1.2vw,8px);justify-content:center;align-items:center;flex-wrap:nowrap;margin:8px 0 18px;direction:ltr}
+.token{flex:0 1 auto;width:clamp(30px,10.6vw,46px);height:clamp(30px,10.6vw,46px);aspect-ratio:1;min-width:0;border-radius:13px;background:#F5F9F7;border:1px solid var(--line);
   display:grid;place-items:center;font-size:23px;line-height:1}
 .token.gap{border:2px dashed var(--turq);background:#EFFBF8;color:var(--turq);font-size:24px}
 .token.gap.filled{border-style:solid;border-color:var(--ok);background:#E6F7F2}
@@ -206,10 +206,10 @@ p.sub{margin:0 0 18px;color:var(--muted);font-size:15px}
 .small{font-size:13.5px;color:var(--muted)}
 .hidden{display:none !important}
 /* ألوان كروت الاختيار: ثابتة وبنفس الترتيب في كل نشاط */
-.opt.c0{background:#E8F1FF;border-color:#2563EB}
-.opt.c1{background:#FDECEC;border-color:#DC2626}
-.opt.c2{background:#FFF7DB;border-color:#D97706}
-.opt.c3{background:#E9F7EF;border-color:#16A34A}
+.opt.c0{background:#BFDBFE;border-color:#1D4ED8}
+.opt.c1{background:#FECACA;border-color:#B91C1C}
+.opt.c2{background:#FDE68A;border-color:#B45309}
+.opt.c3{background:#BBF7D0;border-color:#15803D}
 .opt.c0 .oname{color:#1D4ED8}.opt.c1 .oname{color:#B91C1C}
 .opt.c2 .oname{color:#92400E}.opt.c3 .oname{color:#15803D}
 .opt .ocont{display:grid;place-items:center;width:100%}
@@ -218,6 +218,8 @@ p.sub{margin:0 0 18px;color:var(--muted);font-size:15px}
 .opt.wrong{box-shadow:inset 0 0 0 3px #E08A8A}
 .shp{display:inline-grid;place-items:center}
 .shp svg{width:100%;height:100%}
+.shp.fill{width:100%;height:100%;display:block}
+.token .shp.fill{width:100%;height:100%}
 .item{flex-direction:column;gap:2px}
 .item .iem{font-size:30px;line-height:1.1}
 .item small{font-size:12px;color:var(--muted);font-weight:600}
@@ -310,7 +312,7 @@ const SECTIONS = [
           tip:'بعد الهدوم بنفطر، وبعد الفطار بنروح.' },
         { id:'pat-t4', lv:2, skill:'مهمة في البيت', type:'task',
           say:'مهمة صغيرة مع ماما. عدّ خمس حاجات لونها أزرق في البيت.',
-          mission:'عدّ ٥ حاجات لونها أزرق في البيت مع ماما',
+          mission:'عدّ خمس حاجات لونها أزرق في البيت',
           withWho:'مع ماما', tip:'ممكن: كوباية، بلوفر، كرسي، باب، لعبة.' }
       ]
     }
@@ -555,7 +557,7 @@ const SECTIONS = [
           txt:'شمس', opts:['شمس ☀️','قمر 🌙','نجمة ⭐'], ans:0,
           tip:'ش-م-س: الشمس اللي بتنوّر الصبح.' },
         { id:'ara-t5', lv:2, skill:'مهمة في البيت', type:'task',
-          say:'مهمة مع ماما. اسأل بابا سؤال واحد عن شغله، واسمع الجواب للآخر.',
+          say:'مهمة مع بابا. اسأل بابا سؤال واحد عن شغله، واسمع الجواب للآخر.',
           mission:'اسأل بابا سؤال واحد عن شغله واسمع الجواب لحد الآخر',
           withWho:'مع بابا', tip:'مثلًا: إنت بتعمل إيه في الشغل؟' }
       ]
@@ -588,8 +590,8 @@ const EXTRA = {
   math: {
     practise: [
       { id:'mat-p5', lv:2, skill:'مهمة في الشارع', type:'street',
-        say:'مهمة في الشارع مع ماما. عدّ تلات دكاكين في شارعكم.',
-        mission:'عدّ ٣ دكاكين في شارعكم مع ماما، وقول اسم كل واحد',
+        say:'مهمة في الشارع مع ماما. عدّ تلات دكاكين في شارعكم، وقول اسم كل واحد.',
+        mission:'عدّ تلات دكاكين في شارعكم، وقول اسم كل واحد',
         withWho:'مع ماما', note:'عدّ دكاكين الشارع', tip:'دكانة العيش، دكانة الخضار، دكانة البقالة…' }
     ],
     test: [
@@ -856,7 +858,7 @@ const SHAPES = {
 function shape(k, size) {
   return '<span class="shp" style="width:' + (size || 36) + 'px;height:' + (size || 36) + 'px">' + (SHAPES[k] || '') + '</span>';
 }
-function tokenHTML(v) { return v && SHAPES[v] ? shape(v, 34) : esc(v === null ? '?' : v); }
+function tokenHTML(v) { return v && SHAPES[v] ? '<span class="shp fill">' + (SHAPES[v] || '') + '</span>' : esc(v === null ? '?' : v); }
 
 const LATIN = ['math', 'science', 'english'];
 let DIGITS = 'ar';
@@ -1110,6 +1112,7 @@ const ENGINES = {
     });
     root.appendChild(grid);
     function reveal(chosen, right) {
+      grid.remove();                       // شاشة الكشف لوحدها، من غير الاختيارات
       const box = document.createElement('div');
       box.className = 'reveal';
       box.innerHTML = '<div class="rv-em">' + esc(act.resultEm || '✨') + '</div>' +
@@ -1526,6 +1529,13 @@ function weekMinutes() {
   return Math.round(s / 60);
 }
 
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function fmtDate(str) {
+  const m = String(str || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return num(str);
+  return num(Number(m[3])) + ' ' + AR_MONTHS[Number(m[2]) - 1] + ' ' + num(m[1]);
+}
+
 function renderDashboard() {
   setTop('لوحة المتابعة');
   const rows = SECTIONS.map(s => {
@@ -1547,7 +1557,7 @@ function renderDashboard() {
     '<h3 style="margin:18px 0 6px;color:#0D3B66">مهام اتعملت</h3>' +
     '<div class="reviewbox">' + ((STORE.d.tasks || []).length
       ? (STORE.d.tasks || []).slice(-8).reverse().map(t => '<div class="mrow"><span><b>' + esc(t.title) + '</b>' +
-          (t.note ? '<span class="tiny">' + esc(t.note) + '</span>' : '') + '</span><span class="tiny">' + esc(num(t.date)) + '</span></div>').join('')
+          (t.note ? '<span class="tiny">' + esc(t.note) + '</span>' : '') + '</span><span class="tiny">' + esc(fmtDate(t.date)) + '</span></div>').join('')
       : '<p class="small">لسه مفيش مهام اتعملت. المهام بتظهر هنا لما الطفل يخلصها.</p>') + '</div>' +
     '<h3 style="margin:18px 0 6px;color:#0D3B66">مهارات تحتاج مراجعة</h3>' +
     '<div class="reviewbox">' + dueList + '</div>' +
