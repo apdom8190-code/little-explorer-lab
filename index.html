@@ -27,6 +27,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
+html{scroll-padding-top:76px}
 body{
   font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
   background:var(--bg); color:var(--charcoal); direction:rtl;
@@ -40,8 +41,8 @@ button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:n
 /* ===== top bar ===== */
 .topbar{
   position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
-  padding:10px 14px 10px 14px;background:rgba(242,246,244,.92);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  padding:10px 14px 10px 14px;background:var(--bg);
+  border-bottom:1px solid var(--line);
 }
 .topbar .who{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
 .topbar .who b{font-size:13.5px;font-weight:700;color:var(--emerald);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
@@ -52,7 +53,7 @@ button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:n
 .char{width:44px;height:44px;flex:0 0 44px}
 
 /* ===== screens ===== */
-.screen{flex:1;padding:16px 16px calc(104px + var(--safe-b));animation:in .22s ease-out}
+.screen{flex:1;padding:20px 16px calc(148px + var(--safe-b));animation:in .22s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 h1.title{font-size:26px;line-height:1.35;margin:6px 0 4px;color:var(--emerald);font-weight:700}
 p.sub{margin:0 0 18px;color:var(--muted);font-size:15px}
@@ -175,7 +176,7 @@ p.sub{margin:0 0 18px;color:var(--muted);font-size:15px}
 .pinview{display:flex;gap:10px;justify-content:center;margin:14px 0}
 .pinview i{width:14px;height:14px;border-radius:50%;border:2px solid var(--turq)}
 .pinview i.on{background:var(--turq)}
-.mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);scroll-margin-top:84px}
 .mrow:last-child{border-bottom:0}
 .mrow b{font-size:16px} .mrow span{font-size:14px;color:var(--muted)}
 .stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
@@ -1313,7 +1314,10 @@ function renderActivity() {
   dots += '</div>';
 
   const en = act.lang === 'en';
-  const head = (en ? '<p class="say en">' + esc(act.txt || act.say) + '</p>'
+  const social = isSocial(act);
+  const socialTitle = esc(act.skill || '') + (act.withWho ? ' · ' + esc(act.withWho) : '');
+  const head = social ? '<p class="say">' + socialTitle + '</p>'
+    : (en ? '<p class="say en">' + esc(act.txt || act.say) + '</p>'
     : '<p class="say">' + esc(act.txt && act.txt !== act.say ? act.txt : (act.say || '')) + '</p>');
   const voiceRow = '<div class="voice-row">' +
     '<button class="vbtn" data-voice="normal">🔊 ' + (en ? 'Listen' : 'إعادة') + '</button>' +
