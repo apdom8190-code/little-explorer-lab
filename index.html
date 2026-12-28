@@ -543,6 +543,11 @@ const EXTRA_CSS = `
   background:var(--emerald);color:#fff;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;
   box-shadow:0 8px 24px rgba(15,76,58,.28);opacity:0;transition:opacity .3s ease,transform .3s ease;pointer-events:none}
 .toast.go{opacity:1;transform:translateX(-50%) translateY(0)}
+.mrow{align-items:flex-start}
+.mrow > span:first-child{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mrow b{display:block;font-size:15.5px;line-height:1.4;overflow-wrap:anywhere}
+.mrow .tiny{display:block;margin-top:3px;line-height:1.5}
+.mrow > span:last-child{flex:0 0 auto;font-weight:700;color:var(--emerald);padding-right:8px}
 `;
 
 /* ---------- 2) الصوت ---------- */
