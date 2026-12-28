@@ -205,6 +205,40 @@ p.sub{margin:0 0 18px;color:var(--muted);font-size:15px}
 .mt{margin-top:16px}
 .small{font-size:13.5px;color:var(--muted)}
 .hidden{display:none !important}
+/* ألوان كروت الاختيار: ثابتة وبنفس الترتيب في كل نشاط */
+.opt.c0{background:#E8F1FF;border-color:#2563EB}
+.opt.c1{background:#FDECEC;border-color:#DC2626}
+.opt.c2{background:#FFF7DB;border-color:#D97706}
+.opt.c3{background:#E9F7EF;border-color:#16A34A}
+.opt.c0 .oname{color:#1D4ED8}.opt.c1 .oname{color:#B91C1C}
+.opt.c2 .oname{color:#92400E}.opt.c3 .oname{color:#15803D}
+.opt .ocont{display:grid;place-items:center;width:100%}
+.opt .oname{display:block;font-size:12.5px;font-weight:700;margin-top:4px}
+.opt.right{box-shadow:inset 0 0 0 3px var(--ok)}
+.opt.wrong{box-shadow:inset 0 0 0 3px #E08A8A}
+.shp{display:inline-grid;place-items:center}
+.shp svg{width:100%;height:100%}
+.item{flex-direction:column;gap:2px}
+.item .iem{font-size:30px;line-height:1.1}
+.item small{font-size:12px;color:var(--muted);font-weight:600}
+.bin .bem{font-size:22px}
+.mission{background:#F3F7F5;border:1px solid #CFE4DC;border-radius:18px;padding:14px;text-align:center}
+.mission .mi{font-size:34px}
+.mission p{font-size:17px;font-weight:600;margin:6px 0 2px;line-height:1.6}
+.model{background:#FDF6E3;border:1px solid #EFDFB4;border-radius:16px;padding:10px 12px;margin-top:12px}
+.model p{font-size:15px;margin:4px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--petrol)}
+.reveal{background:#EAF8F4;border:1px solid #B9E3D6;border-radius:18px;padding:14px;margin-top:14px;text-align:center;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.reveal .rv-em{font-size:52px;line-height:1.1}
+.reveal .rv-res{font-size:16px;font-weight:700;margin:6px 0 2px;color:#0B6B5C}
+.reveal .rv-cmp{font-size:13.5px;color:var(--muted);margin:0}
+.whybox{margin-top:12px}
+.voicenote{position:fixed;left:12px;right:12px;bottom:96px;z-index:60;background:#FDECEC;border:1px solid #E08A8A;
+  border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:#7F1D1D}
+.voicenote b{font-size:14.5px}
+.voicenote button{align-self:flex-start;background:#fff;border:1px solid #E08A8A;border-radius:999px;padding:6px 14px;font-weight:700;color:#7F1D1D}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 </head>
@@ -226,57 +260,58 @@ p.sub{margin:0 0 18px;color:var(--muted);font-size:15px}
 <script>
 /* ============================================================
    DATA — محتوى الأنشطة
-   نوع النشاط: choose | pattern | sort | build | order | speak
+   أنواع: choose | pattern | sort | build | order | speak | predict | task
+   pattern: توكنز أشكال (star, tri, sq, circ, moon) مش ألوان، عشان تتفرّق عن ألوان كروت الاختيار
    ============================================================ */
 const SECTIONS = [
   {
     id: 'patterns', title: 'الأنماط والمنطق', em: '🧩', sub: 'يلاحظ، يكمّل، ويرتّب الخطوات',
     stages: {
       learn: [
-        { id:'pat-l1', lv:1, skill:'نمط لونين', type:'pattern',
-          say:'بصّ معايا. أحمر، أزرق، أحمر، أزرق، أحمر. إيه اللون اللي جاي بعد كده؟',
-          seq:['🔴','🔵','🔴','🔵','🔴',null], ans:'🔵', opts:['🔵','🟡','🔴'],
-          tip:'شوف اللونين بيتكرروا بالتناوب.' },
+        { id:'pat-l1', lv:1, skill:'نمط شكلين', type:'pattern',
+          say:'بصّ معايا يا حبيبي. نجمة، مثلّث، نجمة، مثلّث، نجمة. إيه الشكل اللي جاي بعد كده؟',
+          seq:['star','tri','star','tri','star',null], ans:'tri', opts:['tri','star','sq'],
+          tip:'الشكلين بيتكرروا بالتناوب.' },
         { id:'pat-l2', lv:1, skill:'نمط شكلين', type:'pattern',
-          say:'نجمة، مثلّث، نجمة، مثلّث. كمّل معايا.',
-          seq:['⭐','🔺','⭐','🔺',null], ans:'⭐', opts:['⭐','🔺','🟩'],
+          say:'نجمة، مربّع، نجمة، مربّع. كمّل معايا.',
+          seq:['star','sq','star','sq',null], ans:'star', opts:['star','sq','circ'],
           tip:'النجمة بتيجي الأول كل مرة.' },
         { id:'pat-l3', lv:1, skill:'ترتيب خطوات', type:'order',
-          say:'الصبح بنعمل حاجات بترتيب. دوس على أول حاجة بنعملها.',
-          steps:['أصحى من النوم','أغسل وشّي','ألبس هدومي','أفطر'],
+          say:'الصبح بنعمل حاجات ورا بعض. دوس على أول حاجة بنعملها.',
+          steps:['أصحى من النوم','أغسل وشّي','ألبس هدومي'],
           tip:'إيه أول حاجة بعد ما تصحى؟' }
       ],
       practise: [
         { id:'pat-p1', lv:2, skill:'نمط (٢+١)', type:'pattern',
-          say:'أحمر، أحمر، أزرق. أحمر، أحمر… إيه اللي جاي؟',
-          seq:['🔴','🔴','🔵','🔴','🔴',null], ans:'🔵', opts:['🔵','🔴','🟢'],
-          tip:'اتنين أحمر ورا بعض، وبعدهم أزرق.' },
+          say:'نجمة، نجمة، مثلّث. نجمة، نجمة… إيه اللي جاي؟',
+          seq:['star','star','tri','star','star',null], ans:'tri', opts:['tri','star','sq'],
+          tip:'اتنين نجمة ورا بعض، وبعدهم مثلّث.' },
         { id:'pat-p2', lv:2, skill:'الغريب', type:'choose',
           say:'تلاتة من دول حيوانات، وواحد لأ. مين اللي مش حيوان؟',
-          opts:['🐶','🐱','🐟','🚗'], ans:3,
+          opts:['🐶','🐱','🐟','🚗'], names:['كلب','قطة','سمكة','عربية'], ans:3,
           tip:'العربية حاجة بنسافر بيها، مش حيوان.' },
         { id:'pat-p3', lv:2, skill:'ترتيب خطوات', type:'order',
-          say:'عايزين نغسل إيدينا. إيه أول خطوة؟',
-          steps:['أفتح الحنفية','أحط الصابون','أفرك إيديا','أشطف بالميّة'],
-          tip:'قبل الصابون، بنفتح الحنفية.' },
-        { id:'pat-p4', lv:2, skill:'نمط أرقام', type:'pattern',
-          say:'واحد، اتنين، واحد، اتنين، واحد… إيه الرقم اللي جاي؟',
-          seq:['1','2','1','2','1',null], ans:'2', opts:['2','1','3'],
-          tip:'الأرقام بتتكرر: واحد بعده اتنين.' }
+          say:'عايزين نعمل كوباية شاي. إيه أول حاجة بنعملها؟',
+          steps:['أحطّ ميّة في الكوباية','أحطّ الشاي','أستنى شوية وأشربه'],
+          tip:'قبل الشاي، بنحط الميّة.' }
       ],
       test: [
-        { id:'pat-t1', lv:3, skill:'نمط تلات ألوان', type:'pattern',
-          say:'أحمر، أزرق، أصفر، أحمر، أزرق… إيه اللي جاي؟',
-          seq:['🔴','🔵','🟡','🔴','🔵',null], ans:'🟡', opts:['🟡','🔴','🔵'],
-          tip:'تلات ألوان بترجع بنفس الترتيب.' },
+        { id:'pat-t1', lv:3, skill:'نمط تلات أشكال', type:'pattern',
+          say:'نجمة، مثلّث، مربّع، نجمة، مثلّث… إيه اللي جاي؟',
+          seq:['star','tri','sq','star','tri',null], ans:'sq', opts:['sq','star','tri'],
+          tip:'تلات أشكال بترجع بنفس الترتيب.' },
         { id:'pat-t2', lv:2, skill:'الغريب', type:'choose',
-          say:'تلاتة أشكال واحدة، وواحد مختلف. مين المختلف؟',
-          opts:['🔺','🔺','⭕','🔺'], ans:2,
+          say:'تلاتة أشكال زي بعض، وواحد مختلف. مين المختلف؟',
+          opts:['tri','tri','circ','tri'], ans:2,
           tip:'بص على الشكل اللي مش مثلّث.' },
         { id:'pat-t3', lv:3, skill:'ترتيب ٥ خطوات', type:'order',
-          say:'من أول ما نصحى لحد ما نروح المدرسة. رتّب بالترتيب.',
+          say:'من أول ما تصحى لحد ما تروح المدرسة. رتّبهم بالترتيب.',
           steps:['أصحى','أغسل وشّي','ألبس','أفطر','أروح المدرسة'],
-          tip:'بعد الهدوم بنفطر، وبعد الفطار بنروح.' }
+          tip:'بعد الهدوم بنفطر، وبعد الفطار بنروح.' },
+        { id:'pat-t4', lv:2, skill:'مهمة في البيت', type:'task',
+          say:'مهمة صغيرة مع ماما. عدّ خمس حاجات لونها أزرق في البيت.',
+          mission:'عدّ ٥ حاجات لونها أزرق في البيت مع ماما',
+          withWho:'مع ماما', tip:'ممكن: كوباية، بلوفر، كرسي، باب، لعبة.' }
       ]
     }
   },
@@ -286,11 +321,11 @@ const SECTIONS = [
     stages: {
       learn: [
         { id:'mat-l1', lv:1, skill:'عدّ حتى ٥', type:'choose',
-          say:'كام تفاحة هنا؟ عدّ معايا بالصوت.',
+          say:'كام تفاحة هنا؟ عدّهم معايا بصوت عالي.',
           show:'🍎🍎🍎', opts:['2','3','4'], ans:1,
           tip:'دوس على كل تفاحة بإيدك وأنت بتعد.' },
         { id:'mat-l2', lv:1, skill:'كمّية بصرية', type:'choose',
-          say:'دوس على الكارت اللي فيه خمس نقط.',
+          say:'دوس على الكارت اللي فيه خمسة نقط.',
           opts:['●●●','●●●●●','●●●●●●'], ans:1,
           tip:'عدّ النقط: واحد، اتنين، تلاتة…' },
         { id:'mat-l3', lv:1, skill:'أكتر وأقل', type:'choose',
@@ -300,11 +335,11 @@ const SECTIONS = [
       ],
       practise: [
         { id:'mat-p1', lv:2, skill:'عدّ حتى ١٠', type:'choose',
-          say:'كام سمكة هنا؟ عدّ بالصوت.',
+          say:'كام سمكة هنا؟ عدّهم بالصوت.',
           show:'🐟🐟🐟🐟🐟🐟🐟', opts:['6','7','8'], ans:1,
           tip:'عدّ واحدة واحدة، ومسّ كل سمكة.' },
         { id:'mat-p2', lv:2, skill:'جمع بصري', type:'choose',
-          say:'تلاتة حلوى، وزوّدنا اتنين. بقوا كام؟',
+          say:'تلاتة حلوى، وزوّدنا اتنين كمان. بقوا كام؟',
           show:'🍬🍬🍬 ➕ 🍬🍬', opts:['4','5','6'], ans:1,
           tip:'كمّل العدّ: تلاتة… أربعة، خمسة.' },
         { id:'mat-p3', lv:2, skill:'طرح بصري', type:'choose',
@@ -312,27 +347,30 @@ const SECTIONS = [
           show:'🍪🍪🍪🍪🍪 ✂️ 🍪🍪', opts:['2','3','4'], ans:1,
           tip:'شيل اتنين من الخمسة، وعدّ اللي فاضل.' },
         { id:'mat-p4', lv:2, skill:'تفكيك الأعداد', type:'choose',
-          say:'عايزين نعمل سبعة. أنهي اتنين مع بعض بيعملوا سبعة؟',
+          say:'عايزين نعمل سبعة. أنهي اتنين لو جمعناهم يبقوا سبعة؟',
           opts:['3 + 4','2 + 3','1 + 2'], ans:0,
           tip:'عدّ على إيدك: تلاتة، وبعدهم أربعة.' }
       ],
       test: [
         { id:'mat-t1', lv:2, skill:'عدّ ١١–٢٠', type:'choose',
-          say:'عدّ النقط دي. فيها كام؟', show:'●●●●●● ●●●●●●',
-          opts:['11','12','13'], ans:1, show:'● ● ● ● ● ● ● ● ● ● ● ●',
+          say:'عدّ النقط دي. فيها كام نقطة؟', show:'●●●●●● ●●●●●●',
+          opts:['11','12','13'], ans:1,
           tip:'عدّ لعشرة الأول، وبعدها كمّل.' },
         { id:'mat-t2', lv:3, skill:'جمع حتى ١٠', type:'choose',
-          say:'ستة زايد تلاتة. بيساوي كام؟',
+          say:'ستة وزيادة تلاتة. يبقوا كام؟',
           show:'🍇🍇🍇🍇🍇🍇 ➕ 🍇🍇🍇', opts:['8','9','10'], ans:1,
           tip:'ستة… سبعة، تمانية، تسعة.' },
         { id:'mat-t3', lv:3, skill:'ترتيب الأرقام', type:'order',
           say:'رتّب الأرقام من الصغير للكبير.',
-          steps:['1','2','3','4','5'],
-          tip:'ابدأ بواحد.' },
-        { id:'mat-t4', lv:3, skill:'مقارنة', type:'choose',
+          steps:['1','2','3','4','5'], tip:'ابدأ بواحد.' },
+        { id:'mat-t4', lv:2, skill:'مقارنة', type:'choose',
           say:'أنهي مجموعة فيها عنب أكتر؟',
           opts:['🍇🍇🍇🍇🍇🍇🍇🍇🍇','🍇🍇🍇🍇🍇🍇🍇🍇🍇🍇🍇🍇'], ans:1,
-          tip:'عدّ المجموعتين، والأكبر هو اللي فيه حبات أكتر.' }
+          tip:'عدّ المجموعتين، والأكبر هو اللي فيه حبات أكتر.' },
+        { id:'mat-t5', lv:2, skill:'مهمة في البيت', type:'task',
+          say:'مهمة مع بابا. عدّ درجات السلّم بصوت عالي.',
+          mission:'عدّ درجات السلّم (أو أي حاجة متكرّرة في البيت) بصوت عالي',
+          withWho:'مع بابا', tip:'عدّ واحدة واحدة ولمس كل درجة.' }
       ]
     }
   },
@@ -342,50 +380,68 @@ const SECTIONS = [
     stages: {
       learn: [
         { id:'sci-l1', lv:1, skill:'يطفو ويغرق', type:'sort',
-          say:'في المية، فيه حاجات بتطفو وحاجات بتغرق. حطّ كل حاجة في مكانها.',
+          say:'في الميّة فيه حاجات بتطفو وحاجات بتغرق. حطّ كل حاجة في مكانها.',
           bins:[{label:'يطفو',em:'🫧'},{label:'يغرق',em:'⬇️'}],
-          items:[{t:'🪵',bin:0},{t:'🪨',bin:1},{t:'🍃',bin:0},{t:'🔩',bin:1}],
-          tip:'الخشب والورق خفيفين، الحجر والمسمار تقيلين.' },
+          items:[{t:'🪵',n:'خشب',bin:0},{t:'🔩',n:'مسمار',bin:1},{t:'🍃',n:'ورقة',bin:0},{t:'🪨',n:'حجر',bin:1}],
+          tip:'الخشب والورقة خفاف، الحجر والمسمار تقيلين.' },
         { id:'sci-l2', lv:1, skill:'كائن حي وجماد', type:'sort',
-          say:'فيه حاجات حيّة بتكبر وتتنفّس، وحاجات جماد. حطّهم صح.',
+          say:'فيه حاجات حيّة بتكبر وبتاكل، وحاجات جماد. حطّ كل واحد في مكانه.',
           bins:[{label:'كائن حي',em:'🌱'},{label:'جماد',em:'🪑'}],
-          items:[{t:'🐦',bin:0},{t:'🚗',bin:1},{t:'🌳',bin:0},{t:'🪑',bin:1}],
-          tip:'الطير والشجرة بياكلوا ويكبروا. الكرسي والعربية لأ.' },
+          items:[{t:'🐦',n:'عصفور',bin:0},{t:'🚗',n:'عربية',bin:1},{t:'🌳',n:'شجرة',bin:0},{t:'🪑',n:'كرسي',bin:1}],
+          tip:'العصفور والشجرة بياكلوا ويكبروا. الكرسي والعربية لأ.' },
         { id:'sci-l3', lv:1, skill:'الحواس', type:'choose',
-          say:'بأي حاسة نعرف طعم العسل؟',
-          opts:['بالعين 👁️','باللسان 👅','بالأنف 👃'], ans:1,
-          tip:'الطعم بنعرفه باللسان.' }
+          say:'بإيه بنعرف طعم العسل؟',
+          opts:['👁️ العين','👅 اللسان','👃 الأنف'], ans:1,
+          tip:'الطعم بنعرفه باللسان.' },
+        { id:'sci-l4', lv:1, skill:'إيه اللي هيحصل؟', type:'predict',
+          say:'لو حطّينا ورقة في طبق ميّة، إيه اللي هيحصل؟',
+          opts:['هتطفو على الميّة','هتغرق تحت'], ans:0,
+          resultEm:'🍃', result:'الورقة طفت على الميّة',
+          why:'ليه طفت؟', whyOpts:['لأنها خفيفة','لأنها تقيلة'], whyAns:0,
+          tip:'جرّبها في البيت: ورقة وطبق ميّة.' }
       ],
       practise: [
         { id:'sci-p1', lv:2, skill:'يذوب ولا لأ', type:'sort',
-          say:'حاجات بتدوب في المية وحاجات لأ. حطّهم.',
+          say:'فيه حاجات بتدوب في الميّة وحاجات لأ. حطّهم.',
           bins:[{label:'بيدوب',em:'💧'},{label:'مش بيدوب',em:'🚫'}],
-          items:[{t:'🧊',bin:0},{t:'🍬',bin:0},{t:'🪨',bin:1},{t:'🥚',bin:1}],
+          items:[{t:'🧊',n:'تلج',bin:0},{t:'🍬',n:'سكر',bin:0},{t:'🪨',n:'حجر',bin:1},{t:'🥚',n:'بيضة',bin:1}],
           tip:'التلج والسكر بيدوبوا. الحجر والبيضة لأ.' },
         { id:'sci-p2', lv:2, skill:'ساخن وبارد', type:'sort',
-          say:'إيه ساخن وإيه بارد؟',
+          say:'إيه اللي سخن وإيه اللي بارد؟',
           bins:[{label:'ساخن',em:'🔥'},{label:'بارد',em:'❄️'}],
-          items:[{t:'☕',bin:0},{t:'🍦',bin:1},{t:'🔥',bin:0},{t:'🧊',bin:1}],
+          items:[{t:'☕',n:'شاي',bin:0},{t:'🍦',n:'مثلجات',bin:1},{t:'🔥',n:'نار',bin:0},{t:'🧊',n:'تلج',bin:1}],
           tip:'الشاي سخن، والمثلجات باردة.' },
         { id:'sci-p3', lv:2, skill:'حاجات النبتة', type:'choose',
           say:'النبتة محتاجة إيه عشان تكبر؟',
-          opts:['ميّة وشمس','حلويات','تلفزيون'], ans:0,
-          tip:'من غير مية وشمس النبتة بتضعف.' }
+          opts:['مية وشمس','حلويات','تلفزيون'], ans:0,
+          tip:'من غير مية وشمس النبتة بتضعف.' },
+        { id:'sci-p4', lv:2, skill:'إيه اللي هيحصل؟', type:'predict',
+          say:'لو سبت التلج في الشمس شوية، إيه اللي هيحصل؟',
+          opts:['هيدوب ويبقى ميّة','هيفضل تلج زي ما هو'], ans:0,
+          resultEm:'💧', result:'التلج داب وبقى ميّة',
+          why:'ليه داب؟', whyOpts:['لأن الشمس سخنة','لأن التلج تقيل'], whyAns:0,
+          tip:'جرّبها في البيت: مكعّب تلج في الشمس.' }
       ],
       test: [
-        { id:'sci-t1', lv:3, skill:'توقّع ونتيجة', type:'choose',
-          say:'لو حطّينا ورقة في المية، إيه اللي هيحصل؟',
-          opts:['هتطفو','هتغرق'], ans:0,
-          tip:'جرّبها في البيت مع بابا: ورقة وطبق مية.' },
+        { id:'sci-t1', lv:2, skill:'توقّع ونتيجة', type:'predict',
+          say:'لو حطّينا مسمار حديد في الميّة، إيه اللي هيحصل؟',
+          opts:['هيغرق تحت','هيطفو فوق'], ans:0,
+          resultEm:'🔩', result:'المسمار غرق ونزل تحت',
+          why:'ليه غرق؟', whyOpts:['لأنه تقيل','لأنه صغير'], whyAns:0,
+          tip:'جرّبها في البيت مع بابا.' },
         { id:'sci-t2', lv:3, skill:'يمتص المية', type:'sort',
-          say:'إيه اللي بيشرب مية وإيه اللي لأ؟',
+          say:'إيه اللي بيشرب ميّة وإيه اللي لأ؟',
           bins:[{label:'بيشرب مية',em:'🧽'},{label:'مش بيشرب',em:'🔑'}],
-          items:[{t:'🧽',bin:0},{t:'🧻',bin:0},{t:'🔑',bin:1},{t:'🥄',bin:1}],
+          items:[{t:'🧽',n:'سفنجة',bin:0},{t:'🧻',n:'منديل',bin:0},{t:'🔑',n:'مفتاح',bin:1},{t:'🥄',n:'ملعقة',bin:1}],
           tip:'السفنجة والمناديل بتشرب مية، المفتاح والملعقة لأ.' },
         { id:'sci-t3', lv:2, skill:'دورة النمو', type:'order',
           say:'رتّب النبتة وهي بتكبر.',
           steps:['بذرة','برعم صغير','نبتة','وردة'],
-          tip:'كل حاجة بتبدأ من بذرة.' }
+          tip:'كل حاجة بتبدأ من بذرة.' },
+        { id:'sci-t4', lv:2, skill:'مهمة في البيت', type:'task',
+          say:'مهمة مع ماما. دوّر في البيت على حاجة بتطفو وحاجة بتغرق.',
+          mission:'هات حاجة بتطفو وحاجة بتغرق، وجرّبوهم في طبق ميّة',
+          withWho:'مع ماما', tip:'مثلًا: فلينة تطفو، مفتاح يغرق.' }
       ]
     }
   },
@@ -396,15 +452,15 @@ const SECTIONS = [
       learn: [
         { id:'eng-l1', lv:1, skill:'letter sound A', type:'choose', lang:'en',
           say:'Find the letter A. A says ah.',
-          txt:'Which one is A?', opts:['A','S','T'], ans:0, optsKind:'txt',
+          txt:'Which one is A?', opts:['A','S','T'], ans:0,
           tip:'A — ah, like in apple.' },
         { id:'eng-l2', lv:1, skill:'letter sound S', type:'choose', lang:'en',
           say:'Find the letter S. S says sss.',
-          txt:'Which one is S?', opts:['M','S','B'], ans:1, optsKind:'txt',
+          txt:'Which one is S?', opts:['M','S','B'], ans:1,
           tip:'S — sss, like in sun.' },
         { id:'eng-l3', lv:1, skill:'colours', type:'choose', lang:'en',
           say:'Touch the blue colour. Blue.',
-          txt:'Where is blue?', opts:['🟦','🟥','🟩'], ans:0,
+          txt:'Where is blue?', opts:['🟦','🟥','🟩'], names:['blue','red','green'], ans:0,
           tip:'Blue is the sky colour.' }
       ],
       practise: [
@@ -418,11 +474,11 @@ const SECTIONS = [
           tip:'s, then u, then n.' },
         { id:'eng-p3', lv:2, skill:'opposites', type:'choose', lang:'en',
           say:'Which one is small?',
-          txt:'Which one is small?', opts:['🐘','🐜'], ans:1,
+          txt:'Which one is small?', opts:['🐘','🐜'], names:['elephant','ant'], ans:1,
           tip:'The ant is small.' },
         { id:'eng-p4', lv:2, skill:'prepositions', type:'choose', lang:'en',
           say:'The cat is on the table. Where is the cat?',
-          txt:'Where is the cat?', opts:['on the table','under the table'], ans:0, optsKind:'txt',
+          txt:'Where is the cat?', opts:['on the table','under the table'], ans:0,
           tip:'On means on top.' }
       ],
       test: [
@@ -434,11 +490,11 @@ const SECTIONS = [
           say:'Put the red ball under the chair.',
           txt:'Which picture shows it?', opts:['🔴 ⬆️ 🪑','🔴 ⬇️ 🪑','🟦 ⬇️ 🪑'], ans:1,
           tip:'Red ball, under the chair.' },
-        { id:'eng-t3', lv:3, skill:'interview: name', type:'speak', lang:'en',
+        { id:'eng-t3', lv:2, skill:'interview: name', type:'speak', lang:'en',
           say:'What is your name?',
           txt:'What is your name?', hintAr:'جاوب بصوت عالي: My name is …',
           tip:'اسمع السؤال، وبصّ في عين اللي بيسأل، وبعدين جاوب.' },
-        { id:'eng-t4', lv:3, skill:'interview: age', type:'speak', lang:'en',
+        { id:'eng-t4', lv:2, skill:'interview: age', type:'speak', lang:'en',
           say:'How old are you?',
           txt:'How old are you?', hintAr:'جاوب: I am four years old.',
           tip:'الرقم اللي بتقوله بالعربي، قوله بالإنجليزي.' }
@@ -452,7 +508,7 @@ const SECTIONS = [
       learn: [
         { id:'ara-l1', lv:1, skill:'حرف ب', type:'choose',
           say:'ده حرف إيه؟',
-          txt:'ب', opts:['ب','ت','ن'], ans:0, optsKind:'ar',
+          txt:'ب', opts:['ب','ت','ن'], ans:0,
           tip:'حرف البا زي أول حرف في «بابا».' },
         { id:'ara-l2', lv:1, skill:'بناء كلمة: بابا', type:'build',
           say:'يلا نكتب بابا. با… با.',
@@ -465,7 +521,7 @@ const SECTIONS = [
       ],
       practise: [
         { id:'ara-p1', lv:2, skill:'بناء كلمة: مية', type:'build',
-          say:'يلا نكتب مية.',
+          say:'يلا نكتب ميّة.',
           txt:'اكتب: مية', word:'مية', tiles:['م','ي','ة'],
           tip:'م، بعدها ي، وبعدها ة.' },
         { id:'ara-p2', lv:2, skill:'بناء كلمة: قلم', type:'build',
@@ -475,25 +531,33 @@ const SECTIONS = [
         { id:'ara-p3', lv:2, skill:'موقف: صاحبك وقع', type:'choose',
           say:'صاحبك وقع في الملعب. تعمل إيه؟',
           opts:['أساعده وأقوله متخفش','أضحك عليه','أمشي وأسيبه'], ans:0,
-          tip:'اللي بيساعد صاحبه بيكسب صاحب حقيقي.' }
+          tip:'اللي بيساعد صاحبه بيكسب صاحب حقيقي.' },
+        { id:'ara-p4', lv:2, skill:'ترتيب خطوات', type:'order',
+          say:'عايزين نغسل إيدينا. إيه أول حاجة بنعملها؟',
+          steps:['أفتح الحنفية','أحط الصابون','أفرك إيديا'],
+          tip:'قبل الصابون، بنفتح الحنفية.' }
       ],
       test: [
         { id:'ara-t1', lv:3, skill:'بناء كلمة: شمس', type:'build',
           say:'يلا نكتب شمس.',
           txt:'اكتب: شمس', word:'شمس', tiles:['ش','م','س'],
           tip:'ش، بعدها م، وبعدها س.' },
-        { id:'ara-t2', lv:3, skill:'العكس', type:'choose',
+        { id:'ara-t2', lv:2, skill:'العكس', type:'choose',
           say:'إيه عكس فوق؟',
           opts:['تحت','جنب','ورا'], ans:0,
           tip:'الطيّارة فوق، والجزم تحت.' },
-        { id:'ara-t3', lv:3, skill:'موقف: كسرت كوباية', type:'choose',
+        { id:'ara-t3', lv:2, skill:'موقف: كسرت كوباية', type:'choose',
           say:'كسرت كوباية بالغلط. تعمل إيه؟',
           opts:['أقول الحقيقة وأساعد في التنضيف','أخبّيها','أقول إن حد تاني عملها'], ans:0,
           tip:'قول الحقيقة دايماً أسهل من الكذب.' },
         { id:'ara-t4', lv:2, skill:'قراءة كلمة', type:'choose',
           say:'اقرا الكلمة: شمس. دي إيه؟',
-          txt:'شمس', opts:['شمس ☀️','قمر 🌙','نجمة ⭐'], ans:0, optsKind:'ar',
-          tip:'ش-م-س: الشمس اللي بتنوّر الصبح.' }
+          txt:'شمس', opts:['شمس ☀️','قمر 🌙','نجمة ⭐'], ans:0,
+          tip:'ش-م-س: الشمس اللي بتنوّر الصبح.' },
+        { id:'ara-t5', lv:2, skill:'مهمة في البيت', type:'task',
+          say:'مهمة مع ماما. اسأل بابا سؤال واحد عن شغله، واسمع الجواب للآخر.',
+          mission:'اسأل بابا سؤال واحد عن شغله واسمع الجواب لحد الآخر',
+          withWho:'مع بابا', tip:'مثلًا: إنت بتعمل إيه في الشغل؟' }
       ]
     }
   }
@@ -504,6 +568,103 @@ const STAGE_META = {
   practise:{ label:'تدرّب',  sub:'نكرّر ونلعب',        n:'٢' },
   test:    { label:'اختبر',  sub:'نشوف إتقنّا ولا لأ', n:'٣' }
 };
+
+/* ===== محتوى اجتماعي بجذور في بيته وشارعه — باللهجة المصرية ===== */
+const EXTRA = {
+  patterns: {
+    practise: [
+      { id:'pat-p5', lv:2, skill:'مين بيعمل إيه', type:'choose',
+        say:'مين اللي بيعمل الكرسي والترابيزة اللي في بيتك؟',
+        opts:['🪚 النجار','🔧 السبّاك','🥕 بيّاع الخضار'], ans:0,
+        tip:'النجار هو اللي بيشتغل في الخشب.' }
+    ],
+    test: [
+      { id:'pat-t5', lv:3, skill:'مين بيعمل إيه', type:'choose',
+        say:'مين اللي بيبيع الطماطم والبطاطس في الشارع؟',
+        opts:['🍅 بيّاع الخضار','🩺 الطبيب','🪚 النجار'], ans:0,
+        tip:'بيّاع الخضار بيقف في دكانته أو في عربيته.' }
+    ]
+  },
+  math: {
+    practise: [
+      { id:'mat-p5', lv:2, skill:'مهمة في الشارع', type:'street',
+        say:'مهمة في الشارع مع ماما. عدّ تلات دكاكين في شارعكم.',
+        mission:'عدّ ٣ دكاكين في شارعكم مع ماما، وقول اسم كل واحد',
+        withWho:'مع ماما', note:'عدّ دكاكين الشارع', tip:'دكانة العيش، دكانة الخضار، دكانة البقالة…' }
+    ],
+    test: [
+      { id:'mat-t6', lv:2, skill:'مهمة في الشارع', type:'street',
+        say:'اسأل صاحب الدكان: الكيس بكام؟ وعدّ تلات حاجات في السلة.',
+        mission:'اسأل صاحب الدكان سعر حاجة، وعدّ ٣ حاجات في السلة',
+        withWho:'مع ماما', note:'سأل عن سعر وعدّ حاجات' }
+    ]
+  },
+  science: {
+    practise: [
+      { id:'sci-p5', lv:2, skill:'اسأل واسمع', type:'ask',
+        say:'روح اسأل مامتك: إيه الحاجة اللي بتسيح في الشمس؟',
+        mission:'اسأل مامتك: إيه الحاجة اللي بتسيح في الشمس؟ واسمع الجواب للآخر',
+        withWho:'مع ماما', note:'سأل عن حاجة بتسيح في الشمس', tip:'ممكن تقولك: التلج، الشوكولاتة، السمنة.' }
+    ],
+    test: [
+      { id:'sci-t5', lv:2, skill:'مهمة في الشارع', type:'street',
+        say:'مهمة في الشارع: دوّر على حاجة مستديرة وحاجة مربّعة.',
+        mission:'دوّر في الشارع على حاجة مستديرة وحاجة مربّعة، وورّيهم لماما',
+        withWho:'مع ماما', note:'لقى حاجة مستديرة ومربّعة' }
+    ]
+  },
+  arabic: {
+    learn: [
+      { id:'ara-l4', lv:1, skill:'اسأل واسمع', type:'ask',
+        say:'روح اسأل جدّك أو جدّتك: كانوا بيلعبوا إيه وهم صغيرين؟',
+        mission:'اسأل جدّك أو جدّتك: كانوا بيلعبوا إيه وهم صغيرين؟ واسمع الحكاية',
+        withWho:'مع جدّك أو جدّتك', note:'سأل جدّه عن ألعاب زمان',
+        tip:'خليه يحكيلك، والسؤال الحقيقي ملوش إجابة واحدة.' }
+    ],
+    practise: [
+      { id:'ara-p5', lv:2, skill:'وصّف وأنا أخمّن', type:'describe',
+        say:'هات حاجة من البيت، ووصّفها بتلات أوصاف من غير ما تقول اسمها.',
+        mission:'وصّف حاجة من البيت بتلات أوصاف: شكلها، لونها، وبتتعمل منها إيه',
+        withWho:'مع ماما أو بابا',
+        model:'شكلها مدوّرة، لونها أحمر، وبنأكلها… التفاحة!',
+        hints:['شكلها إيه؟','لونها إيه؟','بتتعمل منها إيه؟'],
+        note:'وصّف حاجة من غير ما يقول اسمها' }
+    ],
+    test: [
+      { id:'ara-t6', lv:2, skill:'مين بيعمل إيه', type:'choose',
+        say:'مين اللي بيصلّح الحنفية اللي بتنقّط في البيت؟',
+        opts:['🔧 السبّاك','🪚 النجار','🩺 الطبيب'], ans:0,
+        tip:'السبّاك هو اللي بيصلّح المواسير والحنفية.' },
+      { id:'ara-t7', lv:2, skill:'مين بيعمل إيه', type:'choose',
+        say:'مين اللي بيعالجك لما تكون تعبان؟',
+        opts:['🩺 الطبيب','🚌 سواق التوك توك','🥕 بيّاع الخضار'], ans:0,
+        tip:'الطبيب بيكشف عليك وبيوصف الدوا.' },
+      { id:'ara-t8', lv:2, skill:'مهمة في الشارع', type:'street',
+        say:'مهمة في الشارع: سلّم على الجار واسأله اسمه إيه؟',
+        mission:'سلّم على جارك واسأله: إسمك إيه؟ واسمع الاسم',
+        withWho:'مع ماما', note:'سلّم على الجار وسأل عن اسمه' }
+    ]
+  },
+  english: {
+    practise: [
+      { id:'eng-p5', lv:2, skill:'mime & guess', type:'describe', lang:'en',
+        say:'Describe an animal with three clues. Do not say its name.',
+        mission:'Describe an animal in English with 3 clues: it is big, it is grey, it has a long trunk',
+        withWho:'with mum or dad',
+        model:'It is big. It is grey. It has a long trunk… an elephant!',
+        hints:['It is…','It has…','It can…'],
+        note:'described an animal in English' }
+    ]
+  }
+};
+
+Object.keys(EXTRA).forEach(function (sid) {
+  const sec = SECTIONS.find(s => s.id === sid);
+  if (!sec) return;
+  Object.keys(EXTRA[sid]).forEach(function (st) {
+    sec.stages[st] = sec.stages[st].concat(EXTRA[sid][st]);
+  });
+});
 
 /* ============================================================
    مختبر المستكشف الصغير — تطبيق تعليمي تفاعلي
@@ -551,55 +712,121 @@ const EXTRA_CSS = `
 `;
 
 /* ---------- 2) الصوت ---------- */
+/* بوابة تفاعل حقيقية: أول لمسة تفتح الصوت للجلسة، وأي نطق قبلها يتحفظ في طابور.
+   ملفات الصوت بتتفحص مرة واحدة من audio/index.json، ولو مفيش، صوت المتصفح فورًا بدون أي طلب شبكة. */
 const VOICE = (() => {
   let voices = [];
-  let cachedOk = {};
-  function refresh() { try { voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; } catch (e) { voices = []; } }
-  if (window.speechSynthesis) { refresh(); window.speechSynthesis.onvoiceschanged = refresh; }
+  let unlocked = false;
+  let queue = null;
+  let index = null;      // null = لسه بيفحص، {} = مفيش ملفات
+  let warned = false;
+
+  function refresh() {
+    try { voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; }
+    catch (e) { voices = []; }
+  }
+  refresh();
+  if (window.speechSynthesis) {
+    try { window.speechSynthesis.onvoiceschanged = refresh; } catch (e) {}
+  }
+  try {
+    fetch('audio/index.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : {})
+      .then(j => { index = (j && typeof j === 'object') ? j : {}; })
+      .catch(() => { index = {}; });
+  } catch (e) { index = {}; }
+
   function pick(lang) {
     if (!voices.length) refresh();
     const want = (lang || 'ar').slice(0, 2).toLowerCase();
-    const exact = voices.find(v => v.lang && v.lang.toLowerCase().replace('_', '-') === lang.toLowerCase());
-    if (exact) return exact;
+    const exact = voices.filter(v => v.lang && v.lang.toLowerCase().replace('_', '-') === String(lang).toLowerCase());
+    if (exact.length) return exact.find(v => /google|siri|natural|premium|enhanced/i.test(v.name)) || exact[0];
     const same = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(want));
     if (!same.length) return null;
     return same.find(v => /google|siri|natural|premium|enhanced/i.test(v.name)) || same[0];
   }
-  function tts(text, lang, rate, pitch) {
-    if (!window.speechSynthesis || !text) return;
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      const v = pick(lang);
-      if (v) u.voice = v;
-      u.lang = v ? v.lang : (lang || 'ar-EG');
-      u.rate = rate || 0.92;
-      u.pitch = pitch || 1;
-      u.volume = 1;
-      window.speechSynthesis.speak(u);
-    } catch (e) { /* الصوت مش متاح */ }
+  function hasVoice(lang) { return !!pick(lang); }
+
+  function warnNoVoice() {
+    if (warned) return;
+    warned = true;
+    try { if (window.__mlabVoiceNotice) window.__mlabVoiceNotice(); } catch (e) {}
   }
-  // يحاول يشغّل ملف MP3 من مجلد audio، ولو مش موجود يستخدم صوت المتصفح
+
+  function speakNow(text, lang, rate, isRetry) {
+    if (!window.speechSynthesis || !text) return;
+    const v = pick(lang);
+    if (!v) { warnNoVoice(); return; }
+    let started = false;
+    let u;
+    try {
+      u = new SpeechSynthesisUtterance(text);
+      u.voice = v;
+      u.lang = v.lang;
+      u.rate = rate || 0.92;
+      u.pitch = 1;
+      u.volume = 1;
+      u.onstart = () => { started = true; };
+      u.onerror = () => {
+        if (!isRetry) setTimeout(() => speakNow(text, lang, rate, true), 120);
+        else if (!started) warnNoVoice();
+      };
+      window.speechSynthesis.speak(u);
+    } catch (e) { warnNoVoice(); return; }
+    setTimeout(() => {
+      if (started) return;
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      if (!isRetry) speakNow(text, lang, rate, true); else warnNoVoice();
+    }, 750);
+  }
+
+  function playMp3(url, text, lang, rate) {
+    const a = new Audio();
+    let settled = false;
+    a.oncanplaythrough = () => { if (!settled) { settled = true; a.play().catch(() => speakNow(text, lang, rate)); } };
+    a.onerror = () => { if (!settled) { settled = true; speakNow(text, lang, rate); } };
+    try { a.src = url; a.load(); } catch (e) { speakNow(text, lang, rate); }
+  }
+
+  function play(job) {
+    if (!job) return;
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    const key = job.id + (job.slow ? '-slow' : '');
+    if (index && index[key]) { playMp3('audio/' + key + '.mp3', job.text, job.lang, job.rate); return; }
+    speakNow(job.text, job.lang, job.rate, false);
+  }
+
+  function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    try {
+      const u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0.01; u.rate = 2;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+    refresh();
+    if (queue) { const q = queue; queue = null; setTimeout(() => play(q), 60); }
+  }
+
   function say(act, opts) {
     const o = opts || {};
     const lang = act.lang === 'en' ? 'en-GB' : 'ar-EG';
     const rate = o.slow ? (act.lang === 'en' ? 0.5 : 0.72) : (act.lang === 'en' ? 0.68 : 0.95);
     const text = act.say || act.txt || '';
     if (!text) return;
-    if (cachedOk[act.id] === false) { tts(text, lang, rate); return; }
-    const a = new Audio();
-    let settled = false;
-    const fallback = () => { if (!settled) { settled = true; cachedOk[act.id] = false; tts(text, lang, rate); } };
-    a.onerror = fallback;
-    a.oncanplaythrough = () => {
-      if (settled) return;
-      settled = true; cachedOk[act.id] = true;
-      a.play().catch(() => tts(text, lang, rate));
-    };
-    try { a.src = 'audio/' + act.id + (o.slow ? '-slow' : '') + '.mp3'; a.load(); } catch (e) { fallback(); return; }
-    setTimeout(() => { if (!settled) { try { a.pause(); } catch (e) {} fallback(); } }, 900);
+    const job = { text: text, id: act.id, lang: lang, rate: rate, slow: !!o.slow };
+    if (!unlocked) { queue = job; return; }
+    play(job);
   }
-  return { say, tts, refresh };
+
+  function tts(text, lang, rate) {
+    if (!text) return;
+    const job = { text: text, id: '__ui', lang: lang || 'ar-EG', rate: rate || 0.95, slow: false };
+    if (!unlocked) { queue = job; return; }
+    play(job);
+  }
+
+  return { say, tts, unlock, refresh, hasVoice, get unlocked() { return unlocked; } };
 })();
 
 /* ---------- 3) التخزين ---------- */
@@ -620,11 +847,32 @@ const STORE = (() => {
 })();
 
 /* ---------- 4) محرّكات الأنشطة ---------- */
-function optClass(act, o) {
-  if (isNum(o)) return 'opt num';
-  if (act.lang === 'en') return 'opt txt';
-  if (act.optsKind === 'ar' || /[\u0600-\u06FF]/.test(o)) return 'opt ar';
-  return 'opt';
+const SHAPES = {
+  star: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l5.3 10.7 11.8 1.7-8.5 8.3 2 11.8L20 30.9 9.4 35.5l2-11.8L2.9 15.4l11.8-1.7z" fill="#C9A227"/></svg>',
+  tri:  '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5l16 29H4z" fill="#1F2937"/></svg>',
+  sq:   '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="4" fill="#14B8A6"/></svg>',
+  circ: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#7C3AED"/></svg>'
+};
+function shape(k, size) {
+  return '<span class="shp" style="width:' + (size || 36) + 'px;height:' + (size || 36) + 'px">' + (SHAPES[k] || '') + '</span>';
+}
+function tokenHTML(v) { return v && SHAPES[v] ? shape(v, 34) : esc(v === null ? '?' : v); }
+
+const LATIN = ['math', 'science', 'english'];
+let DIGITS = 'ar';
+function setDigits(sid) { DIGITS = LATIN.indexOf(sid) >= 0 ? 'latin' : 'ar'; }
+function fd(str) {
+  const t = String(str == null ? '' : str);
+  if (DIGITS === 'latin') return t.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  return t.replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+}
+
+function optClass(act, o, i) {
+  let c = 'opt c' + (i % 4);
+  if (isNum(o)) c += ' num';
+  else if (act.lang === 'en') c += ' txt';
+  else if (/[\u0600-\u06FF]/.test(o)) c += ' ar';
+  return c;
 }
 
 function simplify(act) {
@@ -652,16 +900,15 @@ function simplify(act) {
 const ENGINES = {
 
   choose(root, act, done) {
-    if (act.show) root.insertAdjacentHTML('beforeend', '<div class="show">' + esc(act.show) + '</div>');
+    if (act.show) root.insertAdjacentHTML('beforeend', '<div class="show">' + esc(fd(act.show)) + '</div>');
     const grid = document.createElement('div');
     grid.className = 'opts' + (act.opts.length === 2 ? ' two' : act.opts.length === 3 ? ' three' : '');
-    if (act.lang === 'en' || isNum(act.opts[0])) grid.setAttribute('dir', 'ltr');
     act.opts.forEach((o, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = optClass(act, o);
-      b.innerHTML = esc(o);
-      b.setAttribute('aria-label', 'اختيار ' + (i + 1));
+      b.className = optClass(act, o, i);
+      const label = act.names && act.names[i] ? '<small class="oname">' + esc(act.names[i]) + '</small>' : '';
+      b.innerHTML = '<span class="ocont">' + (SHAPES[o] ? shape(o, 40) : esc(fd(o))) + '</span>' + label;
       b.onclick = () => {
         if (grid.dataset.locked) return;
         const right = i === act.ans;
@@ -680,25 +927,23 @@ const ENGINES = {
     act.seq.forEach(v => {
       const t = document.createElement('div');
       t.className = 'token' + (v === null ? ' gap' : '');
-      t.textContent = v === null ? '?' : v;
-      if (v === null) seq.dataset.gap = '1';
+      t.innerHTML = v === null ? '?' : tokenHTML(v);
       seq.appendChild(t);
     });
     root.appendChild(seq);
     const grid = document.createElement('div');
     grid.className = 'opts' + (act.opts.length === 2 ? ' two' : ' three');
-    grid.setAttribute('dir', 'ltr');
-    act.opts.forEach(o => {
+    act.opts.forEach((o, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = optClass(act, o);
-      b.innerHTML = esc(o);
+      b.className = optClass(act, o, i);
+      b.innerHTML = '<span class="ocont">' + tokenHTML(o) + '</span>';
       b.onclick = () => {
         if (grid.dataset.locked) return;
         const gap = $('.token.gap', seq);
         if (o === act.ans) {
           grid.dataset.locked = '1';
-          if (gap) { gap.textContent = o; gap.classList.add('filled'); }
+          if (gap) { gap.innerHTML = tokenHTML(o); gap.classList.add('filled'); }
           b.classList.add('right');
           done(true);
         } else {
@@ -719,12 +964,11 @@ const ENGINES = {
     bins.className = 'bins';
     let sel = null, placed = 0;
     const total = act.items.length;
-
     shuffle(act.items).forEach((it) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'item';
-      b.innerHTML = '<span>' + esc(it.t) + '</span>';
+      b.innerHTML = '<span class="iem">' + esc(it.t) + '</span><small>' + esc(it.n || '') + '</small>';
       b.onclick = () => {
         if (b.dataset.done) return;
         $$('.item', pool).forEach(x => x.classList.remove('sel'));
@@ -732,15 +976,13 @@ const ENGINES = {
         sel = { node: b, item: it };
         $$('.bin', bins).forEach(x => x.classList.add('active'));
       };
-      b._item = it;
       pool.appendChild(b);
     });
-
     act.bins.forEach((bin, bi) => {
       const z = document.createElement('button');
       z.type = 'button';
       z.className = 'bin';
-      z.innerHTML = '<span style="font-size:24px">' + esc(bin.em) + '</span><b>' + esc(bin.label) + '</b><span class="put"></span>';
+      z.innerHTML = '<span class="bem">' + esc(bin.em) + '</span><b>' + esc(bin.label) + '</b><span class="put"></span>';
       z.onclick = () => {
         if (!sel) return;
         const right = sel.item.bin === bi;
@@ -748,7 +990,7 @@ const ENGINES = {
           sel.node.dataset.done = '1';
           sel.node.classList.remove('sel');
           sel.node.style.display = 'none';
-          $('.put', z).insertAdjacentHTML('beforeend', '<span>' + esc(sel.item.t) + '</span>');
+          $('.put', z).insertAdjacentHTML('beforeend', '<span title="' + esc(sel.item.n || '') + '">' + esc(sel.item.t) + '</span>');
           z.classList.add('ok');
           placed++;
           sel = null;
@@ -794,13 +1036,13 @@ const ENGINES = {
           done(false);
           setTimeout(() => {
             idx = 0;
-            $$('.slot', slots).forEach(s => { s.textContent = ''; s.classList.remove('on'); });
+            $$('.slot', slots).forEach(x => { x.textContent = ''; x.classList.remove('on'); });
             $$('.tile', tiles).forEach(x => x.classList.remove('used'));
           }, 700);
           return;
         }
         if (idx === letters.length) {
-          const built = $$('.slot', slots).map(s => s.textContent).join('');
+          const built = $$('.slot', slots).map(x => x.textContent).join('');
           done(built === act.word);
         } else { done('part'); }
       };
@@ -819,13 +1061,13 @@ const ENGINES = {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'ostep';
-      b.innerHTML = '<span class="n">?</span><span>' + esc(step) + '</span>';
+      b.innerHTML = '<span class="n">?</span><span>' + esc(fd(step)) + '</span>';
       b.onclick = () => {
         if (b.dataset.done) return;
         if (step === correct[next]) {
           b.dataset.done = '1';
           b.classList.add('done');
-          $('.n', b).textContent = num(next + 1);
+          $('.n', b).textContent = fd(next + 1);
           next++;
           if (next === correct.length) done(true); else done('part');
         } else {
@@ -841,18 +1083,88 @@ const ENGINES = {
 
   speak(root, act, done) {
     root.insertAdjacentHTML('beforeend',
-      '<div class="center" style="padding:6px 0 2px">' +
-      '<div style="font-size:46px">🙋‍♂️</div>' +
-      '<p class="small" style="margin:10px 0 0">' + esc(act.hintAr || '') + '</p>' +
-      '</div>');
+      '<div class="center" style="padding:6px 0 2px"><div style="font-size:46px">🙋‍♂️</div>' +
+      '<p class="small" style="margin:10px 0 0">' + esc(act.hintAr || '') + '</p></div>');
     const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'btn primary mt';
-    b.textContent = 'جاوبت بصوت عالي ✅';
+    b.type = 'button'; b.className = 'btn primary mt'; b.textContent = 'جاوبت بصوت عالي ✅';
     b.onclick = () => done(true);
     root.appendChild(b);
-  }
+  },
+
+  predict(root, act, done) {
+    const grid = document.createElement('div');
+    grid.className = 'opts' + (act.opts.length === 2 ? ' two' : ' three');
+    act.opts.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = optClass(act, o, i) + ' pred';
+      b.innerHTML = '<span class="ocont">' + esc(fd(o)) + '</span>';
+      b.onclick = () => {
+        if (grid.dataset.locked) return;
+        grid.dataset.locked = '1';
+        const right = i === act.ans;
+        b.classList.add(right ? 'right' : 'wrong');
+        reveal(o, right);
+      };
+      grid.appendChild(b);
+    });
+    root.appendChild(grid);
+    function reveal(chosen, right) {
+      const box = document.createElement('div');
+      box.className = 'reveal';
+      box.innerHTML = '<div class="rv-em">' + esc(act.resultEm || '✨') + '</div>' +
+        '<p class="rv-res">' + esc(act.result || '') + '</p>' +
+        '<p class="rv-cmp">توقّعت: ' + esc(chosen) + ' — وحصل: ' + esc(act.result || '') + '</p>';
+      root.appendChild(box);
+      const why = document.createElement('div');
+      why.className = 'whybox';
+      why.innerHTML = '<p class="small">' + esc(act.why || 'ليه؟') + '</p><div class="opts two" id="whyOpts"></div>';
+      root.appendChild(why);
+      (act.whyOpts || []).forEach((w, wi) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt c' + (wi % 4) + ' ar';
+        b.innerHTML = '<span class="ocont">' + esc(w) + '</span>';
+        b.onclick = () => {
+          $$('#whyOpts .opt').forEach(x => x.disabled = true);
+          b.classList.add(wi === act.whyAns ? 'right' : 'wrong');
+          done(right);
+        };
+        $('#whyOpts', why).appendChild(b);
+      });
+    }
+  },
+
+  task(root, act, done) { missionEngine(root, act, done, '🏠', 'عملناها ✅', 'مهمة اتنفذت 🎉'); },
+  street(root, act, done) { missionEngine(root, act, done, '🚶', 'عملناها ✅', 'مهمة اتنفذت 🎉'); },
+  ask(root, act, done) { missionEngine(root, act, done, '🗣️', 'سألته وعرفت الإجابة ✅', 'سأل وعرف 🎉'); },
+  describe(root, act, done) { missionEngine(root, act, done, '🎈', 'وصفتها ✅', 'وصف جميل 🎉'); }
 };
+
+function missionEngine(root, act, done, icon, okLabel, toastMsg) {
+  const model = act.model ? '<div class="model"><span class="tiny">مثال:</span><p>' + esc(fd(act.model)) + '</p></div>' : '';
+  const chips = (act.hints && act.hints.length)
+    ? '<div class="chips">' + act.hints.map(h => '<span>' + esc(fd(h)) + '</span>').join('') + '</div>' : '';
+  root.innerHTML = '<div class="mission"><span class="mi">' + icon + '</span>' +
+    '<p>' + esc(fd(act.mission || '')) + '</p>' +
+    (act.withWho ? '<span class="tiny">' + esc(act.withWho) + '</span>' : '') + '</div>' + model + chips;
+  const ok = document.createElement('button');
+  ok.type = 'button'; ok.className = 'btn primary mt'; ok.textContent = okLabel;
+  ok.onclick = () => {
+    STORE.d.tasks = STORE.d.tasks || [];
+    if (!STORE.d.tasks.some(t => t.id === act.id)) {
+      STORE.d.tasks.push({ id: act.id, title: act.mission || '', with: act.withWho || '', note: act.note || '', date: todayStr() });
+      STORE.save();
+    }
+    toast(toastMsg);
+    done(true);
+  };
+  const later = document.createElement('button');
+  later.type = 'button'; later.className = 'btn ghost mt'; later.textContent = 'مش دلوقتي';
+  later.onclick = () => done('skip');
+  root.appendChild(ok);
+  root.appendChild(later);
+}
 
 /* ---------- 5) الشاشات ---------- */
 const screen = $('#screen');
@@ -878,12 +1190,16 @@ function masteryForSection(sid) {
   if (!sec) return 0;
   let ok = 0, all = 0;
   Object.keys(sec.stages).forEach(k => sec.stages[k].forEach(a => {
+    if (isSocial(a)) return;
     const p = STORE.d.progress[a.id];
     all++;
     if (p && p.streak >= 2) ok++;
   }));
   return all ? Math.round(ok / all * 100) : 0;
 }
+
+const SOCIAL = ['task','street','ask','describe'];
+function isSocial(a) { return a && SOCIAL.indexOf(a.type) >= 0; }
 
 function levelOf(sid) { const L = STORE.d.levels || {}; return L[sid] || 1; }
 function setLevel(sid, v) {
@@ -900,7 +1216,7 @@ function stageItems(sid, stage) {
   return list.sort((x, y) => (x.lv || 1) - (y.lv || 1));
 }
 function stageMastery(sid, stage) {
-  const list = SECTIONS.find(s => s.id === sid).stages[stage];
+  const list = SECTIONS.find(s => s.id === sid).stages[stage].filter(a => !isSocial(a));
   const ok = list.filter(a => (STORE.d.progress[a.id] || {}).streak >= 1).length;
   return list.length ? Math.round(ok / list.length * 100) : 0;
 }
@@ -908,7 +1224,7 @@ function stageMastery(sid, stage) {
 function stageDone(sid, stage) {
   const sec = SECTIONS.find(s => s.id === sid);
   const list = sec.stages[stage];
-  return list.filter(a => (STORE.d.progress[a.id] || {}).streak >= 1).length;
+  return list.filter(a => { const p = STORE.d.progress[a.id] || {}; return p.done || p.streak >= 1; }).length;
 }
 
 function reviewDue() {
@@ -985,6 +1301,7 @@ function renderSection(sid) {
 function renderActivity() {
   const act = state.act;
   if (!act) return go('home');
+  setDigits(state.sid);
   setTop(state.review ? 'مراجعة' : (SECTIONS.find(s => s.id === state.sid).title + ' · ' + STAGE_META[state.stage].label));
   const list = state.review ? [act] : (state.list || stageItems(state.sid, state.stage));
   const total = state.review ? 1 : list.length;
@@ -1023,6 +1340,7 @@ function renderActivity() {
   let answered = false;
 
   ENGINES[act.type](area, act, (result) => {
+    if (result === 'skip') { nextActivity(); return; }
     if (result === 'part') {          // جزء صح من خطوة متعددة
       fb.className = 'fb ok show';
       fb.textContent = 'صح! كمّل.';
@@ -1068,6 +1386,13 @@ function pickPraise() { return PRAISE[Math.floor(Math.random() * PRAISE.length)]
 function pickPraiseShort() { return ['برافو', 'صح', 'ممتاز', 'حلو أوي'][Math.floor(Math.random() * 4)]; }
 
 function record(act, correct) {
+  if (isSocial(act)) {
+    const sp = STORE.d.progress[act.id] || { ok: 0, bad: 0, streak: 0 };
+    if (correct) { sp.ok++; sp.done = true; } else { sp.bad++; }
+    STORE.d.progress[act.id] = sp;
+    STORE.save();
+    return;
+  }
   const sid = state.sid;
   if (correct) {
     state.okStreak = (state.okStreak || 0) + 1;
@@ -1219,6 +1544,11 @@ function renderDashboard() {
     '<div class="stat"><div><b>' + num(weekMinutes()) + '</b><span>دقيقة هذا الأسبوع</span></div>' +
     '<div><b>' + num(STORE.d.stars) + '</b><span>نجمة</span></div></div>' +
     '<h3 style="margin:0 0 6px;color:#0D3B66">نسبة الإتقان</h3>' + rows +
+    '<h3 style="margin:18px 0 6px;color:#0D3B66">مهام اتعملت</h3>' +
+    '<div class="reviewbox">' + ((STORE.d.tasks || []).length
+      ? (STORE.d.tasks || []).slice(-8).reverse().map(t => '<div class="mrow"><span><b>' + esc(t.title) + '</b>' +
+          (t.note ? '<span class="tiny">' + esc(t.note) + '</span>' : '') + '</span><span class="tiny">' + esc(num(t.date)) + '</span></div>').join('')
+      : '<p class="small">لسه مفيش مهام اتعملت. المهام بتظهر هنا لما الطفل يخلصها.</p>') + '</div>' +
     '<h3 style="margin:18px 0 6px;color:#0D3B66">مهارات تحتاج مراجعة</h3>' +
     '<div class="reviewbox">' + dueList + '</div>' +
     '<p class="small">الإتقان = نشاط أجاب عليه صح مرتين متتاليتين. اللي بيغلط فيه بيتحفظ ويترجعله بكرة بصيغة أسهل.</p>' +
@@ -1327,10 +1657,21 @@ function boot() {
   window.addEventListener('hashchange', route);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) VOICE.refresh(); });
   // أول لمسة تفعّل الصوت على الآيفون
-  document.addEventListener('pointerdown', function once() {
-    VOICE.refresh();
-    document.removeEventListener('pointerdown', once);
-  }, { once: true });
+  window.__mlabVoiceNotice = function () {
+    if (document.getElementById('voiceNote')) return;
+    const d = document.createElement('div');
+    d.id = 'voiceNote';
+    d.className = 'voicenote';
+    d.innerHTML = '<b>جهازك مفيهوش صوت عربي متسطّب</b>' +
+      '<span>الأندرويد: الإعدادات ← اللغة والإدخال ← إخراج النص إلى كلام ← Google ← نزّل العربية.</span>' +
+      '<button type="button" id="vnClose">تمام</button>';
+    document.body.appendChild(d);
+    const c = document.getElementById('vnClose');
+    if (c) c.onclick = () => d.remove();
+  };
+  ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function () { VOICE.unlock(); }, { once: true, passive: true });
+  });
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
