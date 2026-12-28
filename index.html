@@ -49,7 +49,11 @@ button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:n
 .pill{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);
   border-radius:999px;padding:5px 11px;font-size:14px;font-weight:600;color:var(--petrol)}
 .pill.timer.low{color:#B45309;border-color:#F3D6A6;background:#FEF7EC}
-.pill .ic{font-size:15px}
+.pill .ic{font-size:15px;display:grid;place-items:center;width:17px;height:17px}
+.pill .ic svg{width:17px;height:17px}
+.ico{display:inline-grid;place-items:center;vertical-align:middle}
+.ico svg{width:100%;height:100%}
+.card .em .ico,.mrow .ico{display:inline-grid;vertical-align:-6px;margin-left:4px}
 .char{width:44px;height:44px;flex:0 0 44px}
 
 /* ===== screens ===== */
@@ -251,8 +255,8 @@ p.sub{margin:0 0 18px;color:var(--muted);font-size:15px}
   <header class="topbar">
     <div class="char" id="charSlot"></div>
     <div class="who"><b id="topTitle">مختبر المستكشف الصغير</b></div>
-    <div class="pill timer" id="timerPill"><span class="ic">⏳</span><span id="timerTxt">15:00</span></div>
-    <div class="pill"><span class="ic">⭐</span><span id="starTxt">0</span></div>
+    <div class="pill timer" id="timerPill"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span><span id="timerTxt">15:00</span></div>
+    <div class="pill"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#C9A227"/></svg></span><span id="starTxt">0</span></div>
   </header>
   <main class="screen" id="screen"></main>
   <nav class="nav" id="nav">
@@ -291,9 +295,9 @@ const SECTIONS = [
           seq:['star','star','tri','star','star',null], ans:'tri', opts:['tri','star','sq'],
           tip:'اتنين نجمة ورا بعض، وبعدهم مثلّث.' },
         { id:'pat-p2', lv:2, skill:'الغريب', type:'choose',
-          say:'تلاتة من دول حيوانات، وواحد لأ. مين اللي مش حيوان؟',
-          opts:['🐶','🐱','🐟','🚗'], names:['كلب','قطة','سمكة','عربية'], ans:3,
-          tip:'العربية حاجة بنسافر بيها، مش حيوان.' },
+          say:'تلاتة من دول أكل، وواحد مش أكل. مين اللي مش أكل؟',
+          opts:['🍎','🍞','🍬','🔴'], names:['تفاحة','عيش','حلوى','كورة'], ans:3,
+          tip:'الكورة بنلعب بيها، مش بنأكلها.' },
         { id:'pat-p3', lv:2, skill:'ترتيب خطوات', type:'order',
           say:'عايزين نعمل كوباية شاي. إيه أول حاجة بنعملها؟',
           steps:['أحطّ ميّة في الكوباية','أحطّ الشاي','أستنى شوية وأشربه'],
@@ -477,8 +481,8 @@ const SECTIONS = [
           txt:'Build: sun', word:'sun', tiles:['s','u','n','a'],
           tip:'s, then u, then n.' },
         { id:'eng-p3', lv:2, skill:'opposites', type:'choose', lang:'en',
-          say:'Which one is small?',
-          txt:'Which one is small?', opts:['🐘','🐜'], names:['elephant','ant'], ans:1,
+          say:'Which one is small? The key is small.',
+          txt:'Which one is small?', opts:['🚌','🔑'], names:['bus','key'], ans:1,
           tip:'The ant is small.' },
         { id:'eng-p4', lv:2, skill:'prepositions', type:'choose', lang:'en',
           say:'The cat is on the table. Where is the cat?',
@@ -585,7 +589,7 @@ const EXTRA = {
     test: [
       { id:'pat-t5', lv:3, skill:'مين بيعمل إيه', type:'choose',
         say:'مين اللي بيبيع الطماطم والبطاطس في الشارع؟',
-        opts:['🍅 بيّاع الخضار','🩺 الطبيب','🪚 النجار'], ans:0,
+        opts:['🥕 بيّاع الخضار','🩺 الطبيب','🪚 النجار'], ans:0,
         tip:'بيّاع الخضار بيقف في دكانته أو في عربيته.' }
     ]
   },
@@ -694,6 +698,32 @@ function pl(n, one, two, few, many) {
   if (v === 2) return two;
   if (v >= 3 && v <= 10) return few;
   return many;
+}
+
+
+/* ---------- أيقونات SVG (بدل الإيموجي) ---------- */
+const ICONS = {
+  patterns: '<svg viewBox="0 0 32 32"><rect x="3" y="3" width="12" height="12" rx="3" fill="#0F4C3A"/><rect x="17" y="3" width="12" height="12" rx="6" fill="#14B8A6"/><rect x="3" y="17" width="12" height="12" rx="6" fill="#C9A227"/><rect x="17" y="17" width="12" height="12" rx="3" fill="#0D3B66"/></svg>',
+  math: '<svg viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="24" rx="5" fill="#0D3B66"/><circle cx="10" cy="11" r="2.2" fill="#fff"/><circle cx="16" cy="11" r="2.2" fill="#fff"/><circle cx="22" cy="11" r="2.2" fill="#fff"/><circle cx="10" cy="19" r="2.2" fill="#C9A227"/><circle cx="16" cy="19" r="2.2" fill="#C9A227"/><circle cx="22" cy="19" r="2.2" fill="#C9A227"/></svg>',
+  science: '<svg viewBox="0 0 32 32"><path d="M13 3h6v8l7 14a3 3 0 0 1-2.7 4.4H8.7A3 3 0 0 1 6 25L13 11z" fill="#14B8A6"/><path d="M10.5 21h11l2.6 5.2A1.6 1.6 0 0 1 22.6 28H9.4a1.6 1.6 0 0 1-1.5-1.8z" fill="#0F4C3A"/><rect x="12" y="2" width="8" height="3" rx="1.5" fill="#0D3B66"/></svg>',
+  arabic: '<svg viewBox="0 0 32 32"><path d="M16 7c-3-2.4-6.6-3-11-3v20c4.4 0 8 .6 11 3 3-2.4 6.6-3 11-3V4c-4.4 0-8 .6-11 3z" fill="#0F4C3A"/><path d="M16 7v20" stroke="#fff" stroke-width="1.6"/></svg>',
+  english: '<svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="18" rx="5" fill="#0D3B66"/><path d="M10 23l-2 6 7-6z" fill="#0D3B66"/><text x="16" y="18" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#fff">A</text></svg>',
+  star: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#C9A227"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>',
+  repeat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v5h5"/></svg>',
+  home: '<svg viewBox="0 0 32 32"><path d="M16 4 3 15h4v13h7v-8h4v8h7V15h4z" fill="#0F4C3A"/></svg>',
+  walk: '<svg viewBox="0 0 32 32"><circle cx="17" cy="6" r="3.2" fill="#0D3B66"/><path d="M16 11l-4 6 3 2 2-4 2 5 4 7" stroke="#0D3B66" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M12 17l-3 9" stroke="#0D3B66" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  ask: '<svg viewBox="0 0 32 32"><path d="M4 6h24v16H14l-7 6v-6H4z" fill="#14B8A6"/><circle cx="11" cy="14" r="1.8" fill="#fff"/><circle cx="16" cy="14" r="1.8" fill="#fff"/><circle cx="21" cy="14" r="1.8" fill="#fff"/></svg>',
+  balloon: '<svg viewBox="0 0 32 32"><ellipse cx="16" cy="12" rx="8" ry="9" fill="#C9A227"/><path d="M16 21c0 4 3 5 3 8" stroke="#0F4C3A" stroke-width="1.8" fill="none"/></svg>',
+  moon: '<svg viewBox="0 0 32 32"><path d="M22 4a12 12 0 1 0 0 24A14 14 0 0 1 22 4z" fill="#0D3B66"/></svg>',
+  party: '<svg viewBox="0 0 32 32"><path d="M6 26l6-16 10 10z" fill="#14B8A6"/><circle cx="24" cy="8" r="2" fill="#C9A227"/><circle cx="27" cy="14" r="1.6" fill="#0D3B66"/><circle cx="20" cy="5" r="1.4" fill="#0F4C3A"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg>'
+};
+function icon(name, size) {
+  return '<span class="ico" style="width:' + (size || 26) + 'px;height:' + (size || 26) + 'px">' + (ICONS[name] || '') + '</span>';
+}
+function secIcon(sid) {
+  return icon({ patterns: 'patterns', math: 'math', science: 'science', arabic: 'arabic', english: 'english' }[sid] || 'patterns');
 }
 
 const EXTRA_CSS = `
@@ -912,7 +942,7 @@ function simplify(act) {
 const ENGINES = {
 
   choose(root, act, done) {
-    if (act.show) root.insertAdjacentHTML('beforeend', '<div class="show">' + esc(fd(act.show)) + '</div>');
+    if (act.show) root.insertAdjacentHTML('beforeend', '<div class="show">' + pict(fd(act.show), 34) + '</div>');
     const grid = document.createElement('div');
     grid.className = 'opts' + (act.opts.length === 2 ? ' two' : act.opts.length === 3 ? ' three' : '');
     act.opts.forEach((o, i) => {
@@ -920,7 +950,7 @@ const ENGINES = {
       b.type = 'button';
       b.className = optClass(act, o, i);
       const label = act.names && act.names[i] ? '<small class="oname">' + esc(act.names[i]) + '</small>' : '';
-      b.innerHTML = '<span class="ocont">' + (SHAPES[o] ? shape(o, 40) : esc(fd(o))) + '</span>' + label;
+      b.innerHTML = '<span class="ocont">' + (SHAPES[o] ? shape(o, 40) : pict(fd(o), 36)) + '</span>' + label;
       b.onclick = () => {
         if (grid.dataset.locked) return;
         const right = i === act.ans;
@@ -980,7 +1010,7 @@ const ENGINES = {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'item';
-      b.innerHTML = '<span class="iem">' + esc(it.t) + '</span><small>' + esc(it.n || '') + '</small>';
+      b.innerHTML = '<span class="iem">' + pict(it.t, 34) + '</span><small>' + esc(it.n || '') + '</small>';
       b.onclick = () => {
         if (b.dataset.done) return;
         $$('.item', pool).forEach(x => x.classList.remove('sel'));
@@ -994,7 +1024,7 @@ const ENGINES = {
       const z = document.createElement('button');
       z.type = 'button';
       z.className = 'bin';
-      z.innerHTML = '<span class="bem">' + esc(bin.em) + '</span><b>' + esc(bin.label) + '</b><span class="put"></span>';
+      z.innerHTML = '<span class="bem">' + pict(bin.em, 26) + '</span><b>' + esc(bin.label) + '</b><span class="put"></span>';
       z.onclick = () => {
         if (!sel) return;
         const right = sel.item.bin === bi;
@@ -1002,7 +1032,7 @@ const ENGINES = {
           sel.node.dataset.done = '1';
           sel.node.classList.remove('sel');
           sel.node.style.display = 'none';
-          $('.put', z).insertAdjacentHTML('beforeend', '<span title="' + esc(sel.item.n || '') + '">' + esc(sel.item.t) + '</span>');
+          $('.put', z).insertAdjacentHTML('beforeend', '<span title="' + esc(sel.item.n || '') + '">' + pict(sel.item.t, 22) + '</span>');
           z.classList.add('ok');
           placed++;
           sel = null;
@@ -1095,7 +1125,7 @@ const ENGINES = {
 
   speak(root, act, done) {
     root.insertAdjacentHTML('beforeend',
-      '<div class="center" style="padding:6px 0 2px"><div style="font-size:46px">🙋‍♂️</div>' +
+      '<div class="center" style="padding:6px 0 2px">' + icon_('ask', 56) + '</div>' +
       '<p class="small" style="margin:10px 0 0">' + esc(act.hintAr || '') + '</p></div>');
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'btn primary mt'; b.textContent = 'جاوبت بصوت عالي';
@@ -1125,7 +1155,7 @@ const ENGINES = {
       grid.remove();                       // شاشة الكشف لوحدها، من غير الاختيارات
       const box = document.createElement('div');
       box.className = 'reveal';
-      box.innerHTML = '<div class="rv-em">' + esc(act.resultEm || '✨') + '</div>' +
+      box.innerHTML = '<div class="rv-em">' + pict(act.resultEm || '', 52) + '</div>' +
         '<p class="rv-res">' + esc(act.result || '') + '</p>' +
         '<p class="rv-cmp">توقّعت: ' + esc(chosen) + ' — وحصل: ' + esc(act.result || '') + '</p>';
       root.appendChild(box);
@@ -1148,17 +1178,87 @@ const ENGINES = {
     }
   },
 
-  task(root, act, done) { missionEngine(root, act, done, '🏠', 'عملناها ✅', 'مهمة اتنفذت 🎉'); },
-  street(root, act, done) { missionEngine(root, act, done, '🚶', 'عملناها ✅', 'مهمة اتنفذت 🎉'); },
-  ask(root, act, done) { missionEngine(root, act, done, '🗣️', 'سألته وعرفت الإجابة', 'سأل وعرف'); },
-  describe(root, act, done) { missionEngine(root, act, done, '🎈', 'وصفتها', 'وصف جميل'); }
+  task(root, act, done) { missionEngine(root, act, done, 'home', 'عملناها', 'مهمة اتنفذت'); },
+  street(root, act, done) { missionEngine(root, act, done, 'walk', 'عملناها', 'مهمة اتنفذت'); },
+  ask(root, act, done) { missionEngine(root, act, done, 'ask', 'سألته وعرفت الإجابة', 'سأل وعرف'); },
+  describe(root, act, done) { missionEngine(root, act, done, 'balloon', 'وصفتها', 'وصف جميل'); }
 };
+
+
+/* ---------- رسومات SVG لعناصر الأنشطة (بدل الإيموجي) ---------- */
+const OBJ = {
+  wood: '<svg viewBox="0 0 40 40"><rect x="4" y="12" width="32" height="16" rx="8" fill="#A1662F"/><ellipse cx="33" cy="20" rx="4" ry="8" fill="#D8A468"/><ellipse cx="33" cy="20" rx="2" ry="4" fill="#A1662F"/></svg>',
+  nail: '<svg viewBox="0 0 40 40"><rect x="17" y="6" width="6" height="26" fill="#6B7280"/><rect x="11" y="4" width="18" height="5" rx="2" fill="#4B5563"/><path d="M17 32h6l-3 5z" fill="#6B7280"/></svg>',
+  leaf: '<svg viewBox="0 0 40 40"><path d="M33 7C16 7 7 17 7 30c13 0 24-8 26-23z" fill="#22A06B"/><path d="M10 30C16 22 24 16 31 12" stroke="#0F4C3A" stroke-width="2" fill="none"/></svg>',
+  rock: '<svg viewBox="0 0 40 40"><path d="M8 26l5-13 12-3 8 9-3 13H12z" fill="#8A94A6"/><path d="M13 13l4 8 8-3" stroke="#6B7280" stroke-width="1.6" fill="none"/></svg>',
+  ice: '<svg viewBox="0 0 40 40"><rect x="9" y="9" width="22" height="22" rx="5" fill="#BFE3F5" stroke="#7EC8E3" stroke-width="2"/><path d="M14 14l12 12M26 14L14 26" stroke="#EAF7FD" stroke-width="2"/></svg>',
+  sugar: '<svg viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="20" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><circle cx="16" cy="16" r="1.6" fill="#CBD5E1"/><circle cx="24" cy="18" r="1.6" fill="#CBD5E1"/><circle cx="19" cy="24" r="1.6" fill="#CBD5E1"/></svg>',
+  egg: '<svg viewBox="0 0 40 40"><path d="M20 5c6 0 11 11 11 18a11 11 0 0 1-22 0C9 16 14 5 20 5z" fill="#FDF6E3" stroke="#E7DCC0" stroke-width="2"/></svg>',
+  tea: '<svg viewBox="0 0 40 40"><path d="M9 16h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" fill="#F5F0E6" stroke="#8A6D3B" stroke-width="2"/><path d="M29 19h3a3 3 0 0 1 0 6h-3" stroke="#8A6D3B" stroke-width="2" fill="none"/><path d="M14 11c2-2 0-4 1-6M20 11c2-2 0-4 1-6" stroke="#B08968" stroke-width="1.8" fill="none"/></svg>',
+  icecream: '<svg viewBox="0 0 40 40"><path d="M20 36L11 18h18z" fill="#E0A458"/><circle cx="20" cy="13" r="8" fill="#F8D7DA"/><circle cx="20" cy="13" r="8" fill="none" stroke="#E9A9B0" stroke-width="1.6"/></svg>',
+  fire: '<svg viewBox="0 0 40 40"><path d="M20 4c6 8 12 11 12 19a12 12 0 0 1-24 0c0-6 4-8 6-13 2 4 4 5 6-6z" fill="#F97316"/><path d="M20 20c3 4 5 5 5 9a5 5 0 0 1-10 0c0-3 2-4 5-9z" fill="#FBBF24"/></svg>',
+  tissue: '<svg viewBox="0 0 40 40"><rect x="9" y="12" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><ellipse cx="20" cy="12" rx="7" ry="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/><path d="M20 8c0-3 3-4 4-6" stroke="#CBD5E1" stroke-width="2" fill="none"/></svg>',
+  key: '<svg viewBox="0 0 40 40"><circle cx="13" cy="15" r="7" fill="none" stroke="#C9A227" stroke-width="4"/><path d="M18 20l12 12M26 28l4-4M30 32l3-3" stroke="#C9A227" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+  spoon: '<svg viewBox="0 0 40 40"><ellipse cx="16" cy="12" rx="7" ry="9" fill="#B9C2CC"/><path d="M20 19l10 15" stroke="#B9C2CC" stroke-width="5" stroke-linecap="round"/></svg>',
+  sponge: '<svg viewBox="0 0 40 40"><rect x="6" y="12" width="28" height="18" rx="5" fill="#F2C94C"/><circle cx="14" cy="19" r="2.4" fill="#E0B23A"/><circle cx="22" cy="23" r="2" fill="#E0B23A"/><circle cx="27" cy="17" r="1.8" fill="#E0B23A"/></svg>',
+  bubble: '<svg viewBox="0 0 40 40"><circle cx="15" cy="16" r="7" fill="none" stroke="#38BDF8" stroke-width="2.4"/><circle cx="26" cy="24" r="5" fill="none" stroke="#38BDF8" stroke-width="2.4"/><circle cx="27" cy="12" r="3" fill="none" stroke="#38BDF8" stroke-width="2.2"/></svg>',
+  down: '<svg viewBox="0 0 40 40"><path d="M20 6v22M11 20l9 9 9-9" stroke="#0D3B66" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  drop: '<svg viewBox="0 0 40 40"><path d="M20 5c6 8 10 12 10 18a10 10 0 0 1-20 0c0-6 4-10 10-18z" fill="#38BDF8"/></svg>',
+  noentry: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#DC2626" stroke-width="4"/><path d="M10 30L30 10" stroke="#DC2626" stroke-width="4"/></svg>',
+  snow: '<svg viewBox="0 0 40 40"><g stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"><path d="M20 6v28M8 13l24 14M32 13L8 27"/></g></svg>',
+  apple: '<svg viewBox="0 0 40 40"><circle cx="20" cy="24" r="12" fill="#E5484D"/><path d="M20 12c0-4 2-6 5-7" stroke="#6B4A2F" stroke-width="2.6" fill="none"/><path d="M22 9c3-3 6-3 8-2-1 3-4 5-8 4z" fill="#22A06B"/></svg>',
+  grape: '<svg viewBox="0 0 40 40"><g fill="#7C3AED"><circle cx="15" cy="15" r="4"/><circle cx="24" cy="15" r="4"/><circle cx="10" cy="22" r="4"/><circle cx="19" cy="22" r="4"/><circle cx="28" cy="22" r="4"/><circle cx="15" cy="29" r="4"/><circle cx="24" cy="29" r="4"/></g></svg>',
+  fish: '<svg viewBox="0 0 40 40"><path d="M6 20c6-8 16-8 22 0-6 8-16 8-22 0z" fill="#F59E0B"/><path d="M28 20l7-6v12z" fill="#F59E0B"/><circle cx="13" cy="18" r="1.8" fill="#1F2937"/></svg>',
+  cookie: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#C68642"/><circle cx="15" cy="16" r="2.2" fill="#5C3B1E"/><circle cx="24" cy="18" r="2" fill="#5C3B1E"/><circle cx="18" cy="25" r="2.2" fill="#5C3B1E"/></svg>',
+  candy: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="8" fill="#EC4899"/><path d="M12 20l-6-5v10zM28 20l6-5v10z" fill="#F9A8D4"/></svg>',
+  bread: '<svg viewBox="0 0 40 40"><path d="M6 24c0-8 6-12 14-12s14 4 14 12v6H6z" fill="#D9A15B"/><path d="M14 16v6M20 15v7M26 16v6" stroke="#B87C3A" stroke-width="2"/></svg>',
+  ball: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#E5484D"/><path d="M7 20h26" stroke="#fff" stroke-width="2.4"/></svg>',
+  chair: '<svg viewBox="0 0 40 40"><path d="M11 6h18v16H11z" fill="#8A6D3B"/><path d="M11 22h18v6H11z" fill="#A58450"/><path d="M13 28v7M27 28v7" stroke="#6B4A2F" stroke-width="3"/></svg>',
+  saw: '<svg viewBox="0 0 40 40"><path d="M6 12h20l8 6-8 6H6z" fill="#B9C2CC"/><path d="M6 24l3 4 3-4 3 4 3-4 3 4 3-4" stroke="#6B7280" stroke-width="2" fill="none"/><rect x="24" y="8" width="9" height="6" rx="2" fill="#8A6D3B"/></svg>',
+  wrench: '<svg viewBox="0 0 40 40"><path d="M14 8a8 8 0 1 0 6 13l10 10 4-4-10-10A8 8 0 0 0 14 8z" fill="#9AA5B1"/></svg>',
+  carrot: '<svg viewBox="0 0 40 40"><path d="M22 14l-14 20 6 2 20-14z" fill="#F97316"/><path d="M26 10c2-4 6-5 9-4-2 4-5 6-9 6z" fill="#22A06B"/></svg>',
+  doctor: '<svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7" fill="#FDE8D7"/><path d="M6 34c0-7 6-11 14-11s14 4 14 11z" fill="#0F4C3A"/><path d="M16 24v10" stroke="#fff" stroke-width="2.4"/></svg>',
+  bus: '<svg viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="20" rx="4" fill="#F59E0B"/><rect x="9" y="13" width="9" height="7" fill="#FEF3C7"/><rect x="22" y="13" width="9" height="7" fill="#FEF3C7"/><circle cx="13" cy="31" r="3.4" fill="#1F2937"/><circle cx="27" cy="31" r="3.4" fill="#1F2937"/></svg>',
+  eye: '<svg viewBox="0 0 40 40"><path d="M4 20c6-8 26-8 32 0-6 8-26 8-32 0z" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#0D3B66"/><circle cx="22" cy="18" r="2" fill="#fff"/></svg>',
+  tongue: '<svg viewBox="0 0 40 40"><path d="M9 16c0-6 5-9 11-9s11 3 11 9v6a11 11 0 0 1-22 0z" fill="#F472B6"/><path d="M20 14v14" stroke="#DB2777" stroke-width="2"/></svg>',
+  nose: '<svg viewBox="0 0 40 40"><path d="M22 6c-1 8 1 12 6 17 3 3 2 8-2 9-3 1-6-1-6-1" stroke="#C98A5E" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M15 22c2 2 5 3 7 2" stroke="#C98A5E" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+  blue: '<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="6" fill="#3B82F6"/></svg>',
+  red: '<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="6" fill="#E5484D"/></svg>',
+  green: '<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="6" fill="#22A06B"/></svg>',
+  tree: '<svg viewBox="0 0 40 40"><rect x="18" y="22" width="5" height="14" fill="#8A6D3B"/><circle cx="20" cy="16" r="11" fill="#22A06B"/></svg>',
+  bird: '<svg viewBox="0 0 40 40"><ellipse cx="19" cy="22" rx="11" ry="8" fill="#3B82F6"/><circle cx="28" cy="16" r="6" fill="#3B82F6"/><path d="M33 15l5 3-5 3z" fill="#F59E0B"/><circle cx="30" cy="15" r="1.4" fill="#fff"/><path d="M10 22l-6 4 7 2z" fill="#2563EB"/></svg>',
+  car: '<svg viewBox="0 0 40 40"><path d="M5 26v-5l4-7h22l4 7v5z" fill="#E5484D"/><rect x="10" y="16" width="8" height="6" fill="#FEF3C7"/><rect x="21" y="16" width="8" height="6" fill="#FEF3C7"/><circle cx="12" cy="28" r="3.4" fill="#1F2937"/><circle cx="28" cy="28" r="3.4" fill="#1F2937"/></svg>',
+  sun: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#F59E0B"/><g stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M32 8l-3.5 3.5M11.5 28.5L8 32"/></g></svg>',
+  moon: '<svg viewBox="0 0 40 40"><path d="M27 6a14 14 0 1 0 0 28A16 16 0 0 1 27 6z" fill="#0D3B66"/></svg>',
+  star: '<svg viewBox="0 0 40 40"><path d="M20 4l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L20 27.6 10.7 32.5l1.8-10.3L5 14.9l10.4-1.5z" fill="#C9A227"/></svg>',
+  scissors: '<svg viewBox="0 0 40 40"><circle cx="11" cy="29" r="4.4" fill="none" stroke="#6B7280" stroke-width="2.6"/><circle cx="29" cy="29" r="4.4" fill="none" stroke="#6B7280" stroke-width="2.6"/><path d="M14 26L29 7M26 26L11 7" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  plus: '<svg viewBox="0 0 40 40"><path d="M20 8v24M8 20h24" stroke="#0F4C3A" stroke-width="5" stroke-linecap="round"/></svg>',
+  up: '<svg viewBox="0 0 40 40"><path d="M20 34V10M11 19l9-9 9 9" stroke="#0D3B66" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+
+const EMOJI_OBJ = {
+  '🪵':'wood','🔩':'nail','🍃':'leaf','🪨':'rock','🧊':'ice','🍬':'candy','🥚':'egg','☕':'tea',
+  '🍦':'icecream','🔥':'fire','🧻':'tissue','🔑':'key','🥄':'spoon','🧽':'sponge','🫧':'bubble',
+  '⬇':'down','💧':'drop','🚫':'noentry','❄':'snow','🍎':'apple','🍇':'grape','🐟':'fish',
+  '🍪':'cookie','🍞':'bread','🔴':'ball','🪑':'chair','🪚':'saw','🔧':'wrench','🥕':'carrot',
+  '🩺':'doctor','🚌':'bus','👁':'eye','👅':'tongue','👃':'nose','🟦':'blue','🟥':'red','🟩':'green','⬆':'up',
+  '🌳':'tree','🐦':'bird','🚗':'car','☀':'sun','🌙':'moon','⭐':'star','✂':'scissors','➕':'plus','🍅':'carrot','🌱':'tree'
+};
+const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]\uFE0F?/gu;
+function pict(str, size) {
+  return String(str == null ? '' : str).replace(EMOJI_RE, m => {
+    const key = EMOJI_OBJ[m.replace(/\uFE0F/g, '')];
+    return key ? icon_(key, size || 30) : m;
+  });
+}
+
+function icon_(name, size) { return '<span class="ico" style="width:' + size + 'px;height:' + size + 'px">' + (ICONS[name] || OBJ[name] || '') + '</span>'; }
 
 function missionEngine(root, act, done, icon, okLabel, toastMsg) {
   const model = act.model ? '<div class="model"><span class="tiny">مثال:</span><p>' + esc(fd(act.model)) + '</p></div>' : '';
   const chips = (act.hints && act.hints.length)
     ? '<div class="chips">' + act.hints.map(h => '<span>' + esc(fd(h)) + '</span>').join('') + '</div>' : '';
-  root.innerHTML = '<div class="mission"><span class="mi">' + icon + '</span>' +
+  root.innerHTML = '<div class="mission"><span class="mi">' + (ICONS[icon] ? icon_(icon, 40) : icon) + '</span>' +
     '<p>' + esc(fd(act.mission || '')) + '</p>' +
     (act.withWho ? '<span class="tiny">' + esc(act.withWho) + '</span>' : '') + '</div>' + model + chips;
   const ok = document.createElement('button');
@@ -1264,7 +1364,7 @@ function renderHome() {
   const due = reviewDue();
   let html = '<h1 class="title">يلا نلعب ونتعلم</h1><p class="sub">خمس أقسام، وكل قسم فيه ٣ مراحل: تعلّم، تدرّب، اختبر.</p>';
   if (due.length) {
-    html += '<button class="banner" data-go="review"><span style="font-size:26px">🔁</span><span><b>' +
+    html += '<button class="banner" data-go="review"><span style="font-size:26px">' + icon('repeat', 24) + '</span><span><b>' +
       num(due.length) + ' ' + pl(due.length, 'نشاط عايز مراجعة', 'نشاطين عايزين مراجعة', 'أنشطة عايزة مراجعة', 'نشاط عايز مراجعة') +
       '</b><span>اللي غلطنا فيه بنرجعه تاني بصيغة أسهل</span></span></button>';
   }
@@ -1272,7 +1372,7 @@ function renderHome() {
   SECTIONS.forEach(s => {
     const m = masteryForSection(s.id);
     html += '<button class="card" data-section="' + s.id + '">' +
-      '<span class="em">' + s.em + '</span>' +
+      '<span class="em">' + secIcon(s.id) + '</span>' +
       '<span class="body"><b>' + esc(s.title) + '</b><span>' + esc(s.sub) + '</span>' +
       '<span class="bar"><i style="width:' + m + '%"></i></span></span>' +
       '<span class="go">›</span></button>';
@@ -1289,7 +1389,7 @@ function renderSection(sid) {
   setTop(sec.title);
   const lv = levelOf(sid);
   let html = '<button class="back" data-go="home">‹ رجوع</button>' +
-    '<h1 class="title">' + sec.em + ' ' + esc(sec.title) + '</h1>' +
+    '<h1 class="title">' + secIcon(sid) + ' ' + esc(sec.title) + '</h1>' +
     '<p class="sub">' + esc(sec.sub) + '</p>' +
     '<div class="lvl"><span>مستواه الحالي</span><b>' + num(lv) + ' من ٣</b>' +
     '<span class="tiny">بيتقدّم لما يجيب ٣ إجابات صح ورا بعض، وبنرجع خطوة لو تعثّر.</span></div>' +
@@ -1378,7 +1478,7 @@ function renderActivity() {
     } else {
       record(act, false);
       fb.className = 'fb no show';
-      fb.innerHTML = '<div>مش مشكلة، جرّب تاني 💛</div>' +
+      fb.innerHTML = '<div>مش مشكلة، جرّب تاني</div>' +
         (act.tip ? '<div class="tiny" style="margin-top:6px;font-weight:400">' + esc(act.tip) + '</div>' : '');
       if (!actions.dataset.retry) {
         actions.dataset.retry = '1';
@@ -1398,7 +1498,7 @@ function toast(msg) {
   setTimeout(() => t.remove(), 2600);
 }
 
-const PRAISE = ['برافو يا بطل! ⭐', 'إيه الحلاوة دي! 🌟', 'صح كده بالظبط! 💚', 'ممتاز! عقلك شغّال 👏', 'تمام أوي! 🎉'];
+const PRAISE = ['برافو يا بطل!', 'إيه الحلاوة دي!', 'صح كده بالظبط!', 'ممتاز! عقلك شغّال', 'تمام أوي!'];
 function pickPraise() { return PRAISE[Math.floor(Math.random() * PRAISE.length)]; }
 function pickPraiseShort() { return ['برافو', 'صح', 'ممتاز', 'حلو أوي'][Math.floor(Math.random() * 4)]; }
 
@@ -1417,7 +1517,7 @@ function record(act, correct) {
     if (state.okStreak >= 3 && sid && levelOf(sid) < 3) {
       state.okStreak = 0;
       setLevel(sid, levelOf(sid) + 1);
-      toast('طلعنا مستوى ' + num(levelOf(sid)) + ' 🎉');
+      toast('طلعنا مستوى ' + num(levelOf(sid)));
     }
   } else {
     state.failStreak = (state.failStreak || 0) + 1;
@@ -1425,7 +1525,7 @@ function record(act, correct) {
     if (state.failStreak >= 3 && sid && levelOf(sid) > 1) {
       state.failStreak = 0;
       setLevel(sid, levelOf(sid) - 1);
-      toast('خلينا نرجع خطوة ونتقوّى 💪');
+      toast('خلينا نرجع خطوة ونتقوّى');
     }
   }
   const p = STORE.d.progress[act.id] || { ok: 0, bad: 0, streak: 0 };
@@ -1460,9 +1560,10 @@ function renderStageEnd() {
   const meta = STAGE_META[state.stage];
   const list = sec.stages[state.stage];
   const okCount = list.filter(a => (STORE.d.progress[a.id] || {}).streak >= 1).length;
-  const stars = '⭐'.repeat(Math.min(3, Math.max(1, Math.round(okCount / list.length * 3))));
+  const starCount = Math.min(3, Math.max(1, Math.round(okCount / list.length * 3)));
+  let stars = ''; for (let i = 0; i < starCount; i++) stars += icon_('star', 26);
   screen.innerHTML = '<div class="end">' +
-    '<div class="big">🎈</div>' +
+    '<div class="big">' + icon_('party', 64) + '</div>' +
     '<h2>خلصنا ' + meta.label + '</h2>' +
     '<div class="stars">' + stars + '</div>' +
     '<p>' + esc(pickEncourage()) + '</p>' +
@@ -1488,7 +1589,7 @@ function renderReview() {
   let html = '<button class="back" data-go="home">‹ رجوع</button><h1 class="title">صندوق المراجعة</h1>' +
     '<p class="sub">الأنشطة اللي غلطنا فيها بترجع بصيغة أسهل لحد ما نتقنها.</p><div class="cards">';
   due.forEach((a, i) => {
-    html += '<button class="card" data-review="' + i + '"><span class="em">🔁</span>' +
+    html += '<button class="card" data-review="' + i + '"><span class="em">' + icon('repeat', 24) + '</span>' +
       '<span class="body"><b>' + esc(a.skill) + '</b><span>' + esc(SECTIONS.find(s => s.id === a._sid).title) + '</span></span>' +
       '<span class="go">›</span></button>';
   });
@@ -1555,7 +1656,7 @@ function renderDashboard() {
   const rows = SECTIONS.map(s => {
     const m = masteryForSection(s.id);
     const lv = levelOf(s.id);
-    return '<div class="mrow"><span><b>' + s.em + ' ' + esc(s.title) + '</b>' +
+    return '<div class="mrow"><span><b>' + secIcon(s.id) + ' ' + esc(s.title) + '</b>' +
       '<span class="tiny">المستوى ' + num(lv) + ' من ٣</span></span>' +
       '<span>' + num(m) + '٪</span></div>' +
       '<div class="bar" style="margin:-6px 0 10px"><i style="width:' + m + '%"></i></div>';
@@ -1656,7 +1757,7 @@ const TIMER = (() => {
     if (left === 0) endSession();
   }
   function endSession() {
-    screen.innerHTML = '<div class="end"><div class="big">🌙</div><h2>خلص وقت النهاردة</h2>' +
+    screen.innerHTML = '<div class="end"><div class="big">' + icon_('moon', 64) + '</div><h2>خلص وقت النهاردة</h2>' +
       '<p>شغل جميل يا بطل. الراحة جزء من التعلّم، ونكمل بكرة بنشاط جديد.</p>' +
       '<div class="actions" style="margin-top:18px"><button class="btn primary" data-go="home">تمام</button></div></div>';
     bindCommon();
