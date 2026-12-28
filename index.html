@@ -198,7 +198,8 @@ p.sub{margin:0 0 18px;color:var(--muted);font-size:15px}
   padding:8px 8px calc(8px + var(--safe-b));gap:6px;backdrop-filter:blur(10px)}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;border-radius:14px;
   font-size:12px;color:var(--muted);font-weight:600}
-.nav button .i{font-size:20px}
+.nav button .i{font-size:20px;display:grid;place-items:center;width:24px;height:24px}
+.nav button .i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .nav button.on{color:var(--emerald);background:var(--soft)}
 
 /* misc */
@@ -255,9 +256,9 @@ p.sub{margin:0 0 18px;color:var(--muted);font-size:15px}
   </header>
   <main class="screen" id="screen"></main>
   <nav class="nav" id="nav">
-    <button data-go="home" class="on"><span class="i">🏠</span><span>البيت</span></button>
-    <button data-go="review"><span class="i">🔁</span><span>مراجعة</span></button>
-    <button data-go="parent"><span class="i">👨‍👦</span><span>ولي الأمر</span></button>
+    <button data-go="home" class="on"><span class="i"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg></span><span>البيت</span></button>
+    <button data-go="review"><span class="i"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v5h5"/></svg></span><span>مراجعة</span></button>
+    <button data-go="parent"><span class="i"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16.5 11.2a2.6 2.6 0 1 0 0-5.2"/><path d="M16 15.3c2.6.2 4.5 2 4.5 4.7"/></svg></span><span>ولي الأمر</span></button>
   </nav>
 </div>
 <script>
@@ -686,6 +687,14 @@ const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + St
 const tomorrowStr = () => { const d = new Date(); d.setDate(d.getDate() + 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const isNum = (s) => /^[0-9]+$/.test(String(s).trim());
 const num = (n) => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+// صيغة الجمع العربية: ١ مفرد، ٢ مثنى، ٣–١٠ جمع، ١١+ مفرد
+function pl(n, one, two, few, many) {
+  const v = Number(n) % 100;
+  if (v === 1) return one;
+  if (v === 2) return two;
+  if (v >= 3 && v <= 10) return few;
+  return many;
+}
 
 const EXTRA_CSS = `
 .show{font-size:34px;text-align:center;line-height:1.6;letter-spacing:3px;margin:8px 0 16px;word-break:break-word}
@@ -1089,7 +1098,7 @@ const ENGINES = {
       '<div class="center" style="padding:6px 0 2px"><div style="font-size:46px">🙋‍♂️</div>' +
       '<p class="small" style="margin:10px 0 0">' + esc(act.hintAr || '') + '</p></div>');
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'btn primary mt'; b.textContent = 'جاوبت بصوت عالي ✅';
+    b.type = 'button'; b.className = 'btn primary mt'; b.textContent = 'جاوبت بصوت عالي';
     b.onclick = () => done(true);
     root.appendChild(b);
   },
@@ -1141,8 +1150,8 @@ const ENGINES = {
 
   task(root, act, done) { missionEngine(root, act, done, '🏠', 'عملناها ✅', 'مهمة اتنفذت 🎉'); },
   street(root, act, done) { missionEngine(root, act, done, '🚶', 'عملناها ✅', 'مهمة اتنفذت 🎉'); },
-  ask(root, act, done) { missionEngine(root, act, done, '🗣️', 'سألته وعرفت الإجابة ✅', 'سأل وعرف 🎉'); },
-  describe(root, act, done) { missionEngine(root, act, done, '🎈', 'وصفتها ✅', 'وصف جميل 🎉'); }
+  ask(root, act, done) { missionEngine(root, act, done, '🗣️', 'سألته وعرفت الإجابة', 'سأل وعرف'); },
+  describe(root, act, done) { missionEngine(root, act, done, '🎈', 'وصفتها', 'وصف جميل'); }
 };
 
 function missionEngine(root, act, done, icon, okLabel, toastMsg) {
@@ -1256,7 +1265,8 @@ function renderHome() {
   let html = '<h1 class="title">يلا نلعب ونتعلم</h1><p class="sub">خمس أقسام، وكل قسم فيه ٣ مراحل: تعلّم، تدرّب، اختبر.</p>';
   if (due.length) {
     html += '<button class="banner" data-go="review"><span style="font-size:26px">🔁</span><span><b>' +
-      num(due.length) + ' أنشطة عايزة مراجعة</b><span>اللي غلطنا فيه بنرجعه تاني بصيغة أسهل</span></span></button>';
+      num(due.length) + ' ' + pl(due.length, 'نشاط عايز مراجعة', 'نشاطين عايزين مراجعة', 'أنشطة عايزة مراجعة', 'نشاط عايز مراجعة') +
+      '</b><span>اللي غلطنا فيه بنرجعه تاني بصيغة أسهل</span></span></button>';
   }
   html += '<div class="cards">';
   SECTIONS.forEach(s => {
@@ -1320,8 +1330,8 @@ function renderActivity() {
     : (en ? '<p class="say en">' + esc(act.txt || act.say) + '</p>'
     : '<p class="say">' + esc(act.txt && act.txt !== act.say ? act.txt : (act.say || '')) + '</p>');
   const voiceRow = '<div class="voice-row">' +
-    '<button class="vbtn" data-voice="normal">🔊 ' + (en ? 'Listen' : 'إعادة') + '</button>' +
-    (en ? '<button class="vbtn slow" data-voice="slow">🐢 اسمع ببطء</button>' : '<button class="vbtn slow" data-voice="slow">🐢 ببطء</button>') +
+    '<button class="vbtn" data-voice="normal">' + (en ? 'Listen' : 'إعادة') + '</button>' +
+    '<button class="vbtn slow" data-voice="slow">' + (en ? 'Slower' : 'بطيء') + '</button>' +
     '</div>';
 
   screen.innerHTML = (state.review ? '<button class="back" data-go="home">‹ رجوع</button>' : dots) +
@@ -1555,8 +1565,8 @@ function renderDashboard() {
     ? due.slice(0, 8).map(a => '<div class="mrow"><span>' + esc(a.skill) + '</span><span class="tiny">' + esc(SECTIONS.find(s => s.id === a._sid).title) + '</span></div>').join('')
     : '<p class="small">مفيش مهارات محتاجة مراجعة.</p>';
   screen.innerHTML = '<button class="back" data-go="home">‹ رجوع</button><h1 class="title">لوحة المتابعة</h1>' +
-    '<div class="stat"><div><b>' + num(weekMinutes()) + '</b><span>دقيقة هذا الأسبوع</span></div>' +
-    '<div><b>' + num(STORE.d.stars) + '</b><span>نجمة</span></div></div>' +
+    '<div class="stat"><div><b>' + num(weekMinutes()) + '</b><span>' + pl(weekMinutes(), 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة') + ' هذا الأسبوع</span></div>' +
+    '<div><b>' + num(STORE.d.stars) + '</b><span>' + pl(STORE.d.stars, 'نجمة', 'نجمتين', 'نجوم', 'نجمة') + '</span></div></div>' +
     '<h3 style="margin:0 0 6px;color:#0D3B66">نسبة الإتقان</h3>' + rows +
     '<h3 style="margin:18px 0 6px;color:#0D3B66">مهام اتعملت</h3>' +
     '<div class="reviewbox">' + ((STORE.d.tasks || []).length
