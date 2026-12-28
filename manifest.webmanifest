@@ -1,0 +1,16 @@
+{
+  "name": "مختبر المستكشف الصغير",
+  "short_name": "المستكشف",
+  "description": "أنشطة تفاعلية للأطفال من ٤ إلى ٦ سنوات: أنماط ومنطق، رياضيات بصرية، علوم، إنجليزي ومقابلة، عربي وقيم.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F6F4",
+  "theme_color": "#0F4C3A",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
